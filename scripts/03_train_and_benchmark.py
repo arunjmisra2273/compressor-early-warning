@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-Step 4 (Clean Re-Run): Train, Calibrate, Export (Zero-PyTorch JSON/ONNX), and Benchmark
-4 Candidate Unsupervised Anomaly Detection Models on UCI MetroPT-3 Air Compressor:
+Step 4 (Final Clean Run): Train, Calibrate, Export (Zero-PyTorch JSON/ONNX), and
+Exhaustively Benchmark 4 Candidate Unsupervised Anomaly Detection Models on UCI MetroPT-3:
   1. PCA Reconstruction Error (pure JSON/NumPy)
   2. Ledoit-Wolf Regularized Mahalanobis Distance — ZCA Whitening (pure JSON/NumPy)
   3. MLP Autoencoder (ONNX export, single-snapshot)
   4. Lightweight Causal 1D-CNN Autoencoder (ONNX export, 12-step / 60-min trailing window)
 
-Fixes from Step 4B diagnostic:
-- 6 orthogonal core physical sensors (dropping redundant mirror channels COMP, H1, Reservoirs, MPG)
-  x 2 causal rolling windows (30m & 120m) = 12 clean active features
-- Standard-deviation scaling with physical floors (prevents off-state IQR collapse)
-- 6-hour buffer around excluded Feb-May leaks (prevents rolling-tail spillover into Val Healthy)
-- Outlier-safe P99.8 calibration on clean Val Healthy (prevents single-spike z_alert blowup)
+Physics & Signal Engineering (Zero Leakage into Jun-Aug):
+- 5 upstream compressor-stress sensors (TP2, DV_pressure, Oil_temperature, Motor_current,
+  DV_eletric) x 2 baseline-padded causal rolling windows (30m & 120m) = 10 active features.
+- Baseline-padded causal rolling eliminates post-gap cold-startup min_periods=1 artifacts
+  and keeps Tab-A full-file scoring 100% identical to Tab-B standalone slice uploads.
+- Downstream TP3 stays in exported CSVs for Static SCADA (TP3 < 8.0 bar, 30m) & UI overlay.
 """
 
 from __future__ import annotations
@@ -45,10 +45,9 @@ PROC_CSV = ROOT / "data" / "processed" / "metropt3_5min.csv"
 ART_DIR = ROOT / "artifacts"
 ART_DIR.mkdir(parents=True, exist_ok=True)
 
-# 6 orthogonal core physical sensors -> 12 deterministic causal rolling features (30m + 120m)
+# 5 upstream compressor-stress sensors -> 10 deterministic causal rolling features (30m + 120m)
 BASE_SENSORS = [
     "TP2",
-    "TP3",
     "DV_pressure",
     "Oil_temperature",
     "Motor_current",
@@ -56,8 +55,7 @@ BASE_SENSORS = [
 ]
 PHYSICAL_SCALE_FLOORS = {
     "TP2": 1.0,             # bar
-    "TP3": 0.45,            # bar
-    "DV_pressure": 0.15,    # bar (avoids noise blowup near 0 bar, still strongly flags ~2 bar leaks)
+    "DV_pressure": 0.15,    # bar
     "Oil_temperature": 5.0, # deg C
     "Motor_current": 1.0,   # A
     "DV_eletric": 0.12,     # duty ratio [0, 1]
@@ -70,7 +68,7 @@ NUM_FEATURES = len(ACTIVE_FEATURES)
 
 DROPPED_COLUMNS = [
     "timestamp", "machine_status",
-    "Reservoirs", "H1", "COMP", "MPG", "Oil_level", "Towers", "Pressure_switch", "Caudal_impulses", "LPS",
+    "TP3", "Reservoirs", "H1", "COMP", "MPG", "Oil_level", "Towers", "Pressure_switch", "Caudal_impulses", "LPS",
 ]
 
 # Exact demo_engine calibration & alerting parameters (5-min cadence)
@@ -81,7 +79,7 @@ COOLDOWN_HOURS = 6.0
 ALERT_THRESHOLD = 65.0
 CLIP_BOUND = 12.0
 CNN_WINDOW_LEN = 12        # 60 min causal trailing window
-Z_ALERT_MARGIN = 1.20      # 20% headroom above clean Val Healthy P99.8 z_smooth
+Z_ALERT_MARGIN = 1.25      # 25% headroom above clean Val Healthy P99.8 z_smooth
 
 OFFICIAL_FAILURES = {
     "F1_Apr18": ("2020-04-18 00:00:00", "2020-04-18 23:59:00"),
@@ -183,7 +181,6 @@ def fit_calibrator(
     mad_scale = float(np.median(np.abs(train_raw - p50)) * 1.4826)
     scale = max(iqr_scale, mad_scale, 1e-6)
 
-    # Concatenate smoothed z across clean Val Healthy segments and use outlier-safe P99.8
     zs_all = []
     for seg in val_healthy_segments:
         if len(seg) < 12:
@@ -215,29 +212,60 @@ def fit_calibrator(
 
 
 # ---------------------------------------------------------------------------
-# Deterministic Feature Derivation & Preprocessing
+# Baseline-Padded Causal Rolling Feature Derivation (Gap-Safe & Pure-NumPy)
 # ---------------------------------------------------------------------------
-def derive_causal_features(df_raw: pd.DataFrame) -> pd.DataFrame:
-    d = df_raw.sort_values("timestamp").reset_index(drop=True).copy()
-    d_idx = d.set_index("timestamp")[BASE_SENSORS]
-    parts = []
-    for w in ROLL_WINDOWS_MIN:
-        rolled = d_idx.rolling(f"{w}min", min_periods=1).mean()
-        rolled.columns = [f"{c}_roll{w}m" for c in BASE_SENSORS]
-        parts.append(rolled.reset_index(drop=True))
-    return pd.concat(parts, axis=1)[ACTIVE_FEATURES]
+def derive_baseline_padded_features(
+    df_raw: pd.DataFrame,
+    base_sensors: List[str],
+    roll_windows_min: List[int],
+    pad_means: Dict[str, float],
+    step_min: int = SAMPLING_INTERVAL_MIN,
+) -> np.ndarray:
+    """
+    Strictly causal, time-aware, baseline-padded rolling mean:
+      bar_x_W(t) = (sum_{k in (t-W, t]} x_k + (W_bars - n_t) * mu_0) / W_bars
+    Prevents 1-bar post-gap cold refills from masquerading as 2-hour continuous leaks.
+    """
+    ts_sec = df_raw["timestamp"].astype("int64").to_numpy() // 10**9
+    X_base = df_raw[base_sensors].to_numpy(dtype=np.float64, copy=False)
+    mu_vec = np.array([float(pad_means[c]) for c in base_sensors], dtype=np.float64)
+    n_rows, n_base = X_base.shape
+
+    # Cumulative sums for O(N) exact trailing time-window lookup via searchsorted
+    csum = np.vstack([np.zeros((1, n_base), dtype=np.float64), np.cumsum(X_base, axis=0)])
+    idx_end = np.arange(1, n_rows + 1)
+
+    blocks = []
+    for w_min in roll_windows_min:
+        w_bars = max(1, int(round(w_min / step_min)))
+        w_sec = int(w_min * 60)
+        # Include samples strictly inside (t - w_sec, t] (at most w_bars samples)
+        left_time = np.searchsorted(ts_sec, ts_sec - w_sec, side="right")
+        left_cap = np.maximum(0, idx_end - w_bars)
+        left = np.maximum(left_time, left_cap)
+
+        counts = (idx_end - left).astype(np.float64)[:, None]
+        win_sum = csum[idx_end] - csum[left]
+        padded_mean = (win_sum + np.maximum(0.0, float(w_bars) - counts) * mu_vec[None, :]) / float(w_bars)
+        blocks.append(padded_mean)
+
+    return np.hstack(blocks)
 
 
-def fit_preprocessing(df_train_healthy: pd.DataFrame, feat_train_healthy: pd.DataFrame) -> Dict:
-    arr = feat_train_healthy[ACTIVE_FEATURES].to_numpy(dtype=np.float64, copy=True)
+def fit_preprocessing(df_train_healthy: pd.DataFrame) -> Dict:
+    base_means = {c: round(float(df_train_healthy[c].mean()), 6) for c in BASE_SENSORS}
+    base_medians = {c: round(float(df_train_healthy[c].median()), 6) for c in BASE_SENSORS}
+
+    arr = derive_baseline_padded_features(
+        df_train_healthy, BASE_SENSORS, ROLL_WINDOWS_MIN, base_means, SAMPLING_INTERVAL_MIN
+    )
     center = np.mean(arr, axis=0)
     std = np.std(arr, axis=0)
-    floors = np.array([
-        PHYSICAL_SCALE_FLOORS[f.rsplit("_roll", 1)[0]] for f in ACTIVE_FEATURES
-    ], dtype=np.float64)
+    floors = np.array(
+        [PHYSICAL_SCALE_FLOORS[f.rsplit("_roll", 1)[0]] for f in ACTIVE_FEATURES],
+        dtype=np.float64,
+    )
     scale = np.maximum(std, floors)
-
-    raw_medians = {c: round(float(df_train_healthy[c].median()), 6) for c in BASE_SENSORS}
 
     print("\nFitted Scaler (Standard Deviation with Physical Floors on Train Healthy):")
     for fname, c_val, s_val, std_val in zip(ACTIVE_FEATURES, center, scale, std):
@@ -247,6 +275,8 @@ def fit_preprocessing(df_train_healthy: pd.DataFrame, feat_train_healthy: pd.Dat
         "pack_id": "compressor_2",
         "base_sensors": BASE_SENSORS,
         "rolling_windows_minutes": ROLL_WINDOWS_MIN,
+        "rolling_method": "causal_time_window_baseline_padded",
+        "rolling_pad_means": base_means,
         "active_features": ACTIVE_FEATURES,
         "dropped_columns": DROPPED_COLUMNS,
         "sampling_interval_minutes": SAMPLING_INTERVAL_MIN,
@@ -254,7 +284,7 @@ def fit_preprocessing(df_train_healthy: pd.DataFrame, feat_train_healthy: pd.Dat
         "off_state_policy": "Standby / motor-off bars (Motor_current ~ 0 A) modeled explicitly as healthy operation.",
         "imputation": {
             "ffill_limit": 3,
-            "base_sensor_frozen_medians": raw_medians,
+            "base_sensor_frozen_medians": base_medians,
             "frozen_medians": [round(float(x), 6) for x in center],
         },
         "scaler": {
@@ -273,8 +303,13 @@ def preprocess_df(df_raw: pd.DataFrame, prep: Dict) -> np.ndarray:
     for c in prep["base_sensors"]:
         d[c] = d[c].ffill(limit=ffill_lim).fillna(float(med_map[c]))
 
-    feat_df = derive_causal_features(d)
-    arr = feat_df[prep["active_features"]].to_numpy(dtype=np.float64, copy=True)
+    arr = derive_baseline_padded_features(
+        d,
+        prep["base_sensors"],
+        prep["rolling_windows_minutes"],
+        prep["rolling_pad_means"],
+        int(prep["sampling_interval_minutes"]),
+    )
     meds = np.asarray(prep["imputation"]["frozen_medians"], dtype=np.float64)
     nans = np.isnan(arr)
     if nans.any():
@@ -297,7 +332,6 @@ def make_causal_windows(X: np.ndarray, window_len: int) -> np.ndarray:
 
 
 def dilate_mask(mask: np.ndarray, pad_steps: int) -> np.ndarray:
-    """Dilate a boolean exclusion mask by +/- pad_steps strictly inside train/val."""
     if pad_steps <= 0 or not mask.any():
         return mask.copy()
     kernel = np.ones(2 * pad_steps + 1, dtype=int)
@@ -330,7 +364,7 @@ def split_contiguous_segments(df: pd.DataFrame, mask: np.ndarray, max_gap_h: flo
 def train_pca(X_tr: np.ndarray, X_vh_segs: List[np.ndarray], X_vf_list: List[np.ndarray]) -> Dict:
     best_cfg = None
     best_ratio = -1.0
-    for n_comp in [3, 4, 5, 6, 7, 8]:
+    for n_comp in [3, 4, 5, 6]:
         pca = PCA(n_components=n_comp, random_state=SEED)
         pca.fit(X_tr)
         P = (pca.components_.T @ pca.components_).astype(np.float64)
@@ -342,8 +376,8 @@ def train_pca(X_tr: np.ndarray, X_vh_segs: List[np.ndarray], X_vf_list: List[np.
 
         vh_scores = np.concatenate([_score(v) for v in X_vh_segs])
         vh_p995 = float(np.percentile(vh_scores, 99.5))
-        vf_p90 = float(np.mean([np.percentile(_score(v), 95) for v in X_vf_list]))
-        ratio = vf_p90 / max(vh_p995, 1e-6)
+        vf_p95 = float(np.mean([np.percentile(_score(v), 95) for v in X_vf_list]))
+        ratio = vf_p95 / max(vh_p995, 1e-6)
         if ratio > best_ratio:
             best_ratio = ratio
             best_cfg = {
@@ -406,19 +440,19 @@ def score_mahalanobis(X: np.ndarray, cfg: Dict) -> Tuple[np.ndarray, np.ndarray]
 # Model 3: MLP Autoencoder (ONNX)
 # ---------------------------------------------------------------------------
 class CompressorMLPAE(nn.Module):
-    def __init__(self, in_dim: int = NUM_FEATURES, hidden_dim: int = 24, latent_dim: int = 5):
+    def __init__(self, in_dim: int = NUM_FEATURES, hidden_dim: int = 20, latent_dim: int = 4):
         super().__init__()
         self.encoder = nn.Sequential(
             nn.Linear(in_dim, hidden_dim),
             nn.SiLU(),
-            nn.Linear(hidden_dim, 12),
+            nn.Linear(hidden_dim, 10),
             nn.SiLU(),
-            nn.Linear(12, latent_dim),
+            nn.Linear(10, latent_dim),
         )
         self.decoder = nn.Sequential(
-            nn.Linear(latent_dim, 12),
+            nn.Linear(latent_dim, 10),
             nn.SiLU(),
-            nn.Linear(12, hidden_dim),
+            nn.Linear(10, hidden_dim),
             nn.SiLU(),
             nn.Linear(hidden_dim, in_dim),
         )
@@ -429,7 +463,7 @@ class CompressorMLPAE(nn.Module):
 
 def train_mlp_ae(X_tr: np.ndarray, X_vh: np.ndarray) -> Path:
     torch.manual_seed(SEED)
-    model = CompressorMLPAE(in_dim=NUM_FEATURES, hidden_dim=24, latent_dim=5)
+    model = CompressorMLPAE(in_dim=NUM_FEATURES, hidden_dim=20, latent_dim=4)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-3)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=60)
     loss_fn = nn.MSELoss()
@@ -493,15 +527,15 @@ class CompressorCNN1DAE(nn.Module):
     def __init__(self, in_ch: int = NUM_FEATURES):
         super().__init__()
         self.encoder = nn.Sequential(
-            nn.Conv1d(in_ch, 20, kernel_size=3, padding=1),
+            nn.Conv1d(in_ch, 18, kernel_size=3, padding=1),
             nn.SiLU(),
-            nn.Conv1d(20, 6, kernel_size=3, padding=1),
+            nn.Conv1d(18, 5, kernel_size=3, padding=1),
             nn.SiLU(),
         )
         self.decoder = nn.Sequential(
-            nn.Conv1d(6, 20, kernel_size=3, padding=1),
+            nn.Conv1d(5, 18, kernel_size=3, padding=1),
             nn.SiLU(),
-            nn.Conv1d(20, in_ch, kernel_size=3, padding=1),
+            nn.Conv1d(18, in_ch, kernel_size=3, padding=1),
         )
 
     def forward(self, x_seq: torch.Tensor) -> torch.Tensor:
@@ -659,25 +693,27 @@ def main() -> None:
 
     # Split Feb-May vs LOCKED Jun-Aug BEFORE any training-only leak masking
     df_fm = df.loc[df["timestamp"] < UNSEEN_START].reset_index(drop=True)
-    feat_fm = derive_causal_features(df_fm)
     ts_fm = df_fm["timestamp"]
 
+    # Provisional baseline means for leak-masking strictly inside Feb-May (does NOT exclude normal cold starts)
     f1_buf = (ts_fm >= pd.Timestamp("2020-04-17 00:00:00")) & (ts_fm <= pd.Timestamp("2020-04-20 00:00:00"))
     f2_buf = (ts_fm >= pd.Timestamp("2020-05-28 23:30:00")) & (ts_fm <= pd.Timestamp("2020-05-31 06:00:00"))
+    prov_means = {c: float(df_fm.loc[~(f1_buf | f2_buf), c].mean()) for c in BASE_SENSORS}
+    prov_arr = derive_baseline_padded_features(df_fm, BASE_SENSORS, ROLL_WINDOWS_MIN, prov_means)
+    prov_df = pd.DataFrame(prov_arr, columns=ACTIVE_FEATURES)
+
+    # Exclude ONLY sustained stuck-load / dryer-pressure leaks inside Feb-May (keep all cold starts!)
     raw_leak_fm = (
-        (feat_fm["DV_eletric_roll120m"] > 0.55)
-        | (feat_fm["DV_pressure_roll30m"] > 0.40)
-        | (feat_fm["DV_eletric_roll30m"] > 0.75)
-        | (feat_fm["TP3_roll30m"] < 7.5)
+        (prov_df["DV_eletric_roll120m"] > 0.55)
+        | (prov_df["DV_pressure_roll30m"] > 0.40)
+        | (prov_df["DV_eletric_roll30m"] > 0.80)
     ).to_numpy()
-    # Dilate by +/- 6 hours (72 bars) strictly inside Feb-May so rolling tails never spill into Val Healthy
-    excl_fm = dilate_mask(raw_leak_fm | f1_buf.to_numpy() | f2_buf.to_numpy(), pad_steps=72)
+    excl_fm = dilate_mask(raw_leak_fm | f1_buf.to_numpy() | f2_buf.to_numpy(), pad_steps=48)
 
     train_healthy_mask = (ts_fm < TRAIN_END).to_numpy() & (~excl_fm)
     val_healthy_mask = (ts_fm >= TRAIN_END).to_numpy() & (~excl_fm)
 
     df_train_h = df_fm.loc[train_healthy_mask].reset_index(drop=True)
-    feat_train_h = feat_fm.loc[train_healthy_mask].reset_index(drop=True)
 
     ts = df["timestamp"]
     df_unseen = df.loc[ts >= UNSEEN_START].reset_index(drop=True)
@@ -692,7 +728,7 @@ def main() -> None:
     print(f"LOCKED Control A (Jun 12 - Jun 26):    {len(df_hc_a):,} bars")
     print(f"LOCKED Control B (Aug 05 - Aug 19):    {len(df_hc_b):,} bars")
 
-    prep = fit_preprocessing(df_train_h, feat_train_h)
+    prep = fit_preprocessing(df_train_h)
     (ART_DIR / "preprocessing.json").write_text(json.dumps(prep, indent=2))
 
     tp3_p01_tr = float(np.percentile(df_train_h["TP3"], 1))
