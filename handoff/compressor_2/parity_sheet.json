@@ -1,0 +1,462 @@
+{
+  "pack_id": "compressor_2",
+  "winner_model": "Ledoit-Wolf Regularized Mahalanobis Distance (ZCA Whitening)",
+  "artifact_file": "model.json",
+  "artifact_size_kb": 2.54,
+  "input_shape": [
+    "batch",
+    10
+  ],
+  "input_dtype": "float32",
+  "runtime_dependencies": [
+    "numpy",
+    "pandas"
+  ],
+  "split_guarantee": "All imputers, baseline-padded rolling means, standard scalers, Ledoit-Wolf Mahalanobis ZCA weights, causal health calibration constants (p50, scale, z_alert, k), and Static TP3 < 8.0 bar baseline stats were fitted strictly on clean healthy operating periods inside Feb 01 \u2013 May 31, 2020 (Train: Feb 01 \u2013 May 08; Val Healthy: May 09 \u2013 May 31). 100% of Jun 01 \u2013 Sep 01, 2020 (22,134 5-min bars, 92.17 days, containing official air-leak Failures #3 and #4 plus the locked 14-day peak-summer healthy control Aug 05 \u2013 Aug 19) was locked out prior to preprocessing, training, and calibration.",
+  "default_unseen_scenario": "unseen_jun_aug_full.csv",
+  "recommended_manifest_scenarios": [
+    {
+      "id": "full_unseen_test",
+      "file": "unseen_jun_aug_full.csv",
+      "size_kb": 2242.7,
+      "label": "Locked Unseen Jun\u2013Aug 2020 \u2014 Full 92-Day Timeline (Failures #3 & #4)",
+      "default": true
+    },
+    {
+      "id": "f3_air_dryer_leak",
+      "file": "unseen_f3_air_dryer_leak.csv",
+      "size_kb": 131.0,
+      "label": "Locked Failure #3 Zoom \u2014 APU / Air-Dryer Leak (Jun 03\u201308)",
+      "default": false
+    },
+    {
+      "id": "f4_downstream_leak",
+      "file": "unseen_f4_downstream_leak.csv",
+      "size_kb": 57.9,
+      "label": "Locked Failure #4 Zoom \u2014 Downstream Client Leak (Jul 13\u201316)",
+      "default": false
+    },
+    {
+      "id": "healthy_control_aug_14d",
+      "file": "unseen_healthy_control_aug_14d.csv",
+      "size_kb": 362.9,
+      "label": "Locked 14-Day Peak-Summer Healthy Control (Aug 05\u201319 \u2014 0.0 FA/wk)",
+      "default": false
+    }
+  ],
+  "default_parity_assertions": {
+    "csv": "unseen_jun_aug_full.csv",
+    "rows_processed": 22134,
+    "time_span_start": "2020-06-01 00:30:00",
+    "time_span_end": "2020-09-01 03:55:00",
+    "min_health_score": 0.0,
+    "median_health_score": 98.61,
+    "alert_episodes_count": 13,
+    "total_alert_steps": 1714,
+    "total_alert_minutes": 8570,
+    "healthy_control_14d_fa_per_week": 0.0,
+    "healthy_control_14d_min_health": 69.71,
+    "F3_Jun05": {
+      "failure_id": "F3_Jun05",
+      "failure_start_timestamp": "2020-06-05 10:00:00",
+      "failure_end_timestamp": "2020-06-07 14:30:00",
+      "ai_alert_timestamp": "2020-06-05 10:20:00",
+      "ai_lead_before_start_hours": -0.33,
+      "ai_lead_before_end_hours": 52.17,
+      "static_alarm_timestamp": "2020-06-06 20:05:00",
+      "static_lead_before_end_hours": 18.42,
+      "lead_time_gain_vs_static_hours": 33.75,
+      "onset_top3_features": [
+        {
+          "feature": "DV_pressure_roll30m",
+          "share_pct": 78.44
+        },
+        {
+          "feature": "DV_pressure_roll120m",
+          "share_pct": 9.78
+        },
+        {
+          "feature": "DV_eletric_roll30m",
+          "share_pct": 6.32
+        }
+      ]
+    },
+    "F4_Jul15": {
+      "failure_id": "F4_Jul15",
+      "failure_start_timestamp": "2020-07-15 14:30:00",
+      "failure_end_timestamp": "2020-07-15 19:00:00",
+      "ai_alert_timestamp": "2020-07-15 13:20:00",
+      "ai_lead_before_start_hours": 1.17,
+      "ai_lead_before_end_hours": 5.67,
+      "static_alarm_timestamp": "2020-07-15 17:10:00",
+      "static_lead_before_end_hours": 1.83,
+      "lead_time_gain_vs_static_hours": 3.84,
+      "onset_top3_features": [
+        {
+          "feature": "TP2_roll120m",
+          "share_pct": 32.38
+        },
+        {
+          "feature": "TP2_roll30m",
+          "share_pct": 27.98
+        },
+        {
+          "feature": "DV_eletric_roll120m",
+          "share_pct": 22.14
+        }
+      ]
+    },
+    "ep1_top3_features": [
+      {
+        "feature": "DV_pressure_roll30m",
+        "share_pct": 70.09
+      },
+      {
+        "feature": "TP2_roll30m",
+        "share_pct": 12.1
+      },
+      {
+        "feature": "DV_pressure_roll120m",
+        "share_pct": 7.38
+      }
+    ],
+    "end_to_end_csv_ms": 125.6
+  },
+  "all_scenario_parity": {
+    "unseen_f3_air_dryer_leak.csv": {
+      "csv": "unseen_f3_air_dryer_leak.csv",
+      "rows_processed": 1317,
+      "time_span_start": "2020-06-03 00:00:00",
+      "time_span_end": "2020-06-08 18:00:00",
+      "min_health_score": 0.0,
+      "median_health_score": 87.98,
+      "alert_episodes_count": 3,
+      "total_alert_steps": 640,
+      "total_alert_minutes": 3200,
+      "false_alarms_per_week_estimate": null,
+      "failure_markers": [
+        {
+          "failure_id": "F3_Jun05",
+          "failure_start_timestamp": "2020-06-05 10:00:00",
+          "failure_end_timestamp": "2020-06-07 14:30:00",
+          "ai_alert_timestamp": "2020-06-05 10:20:00",
+          "ai_lead_before_start_hours": -0.33,
+          "ai_lead_before_end_hours": 52.17,
+          "static_alarm_timestamp": "2020-06-06 20:05:00",
+          "static_lead_before_end_hours": 18.42,
+          "lead_time_gain_vs_static_hours": 33.75,
+          "onset_top3_features": [
+            {
+              "feature": "DV_pressure_roll30m",
+              "share_pct": 78.44
+            },
+            {
+              "feature": "DV_pressure_roll120m",
+              "share_pct": 9.78
+            },
+            {
+              "feature": "DV_eletric_roll30m",
+              "share_pct": 6.32
+            }
+          ]
+        }
+      ],
+      "ep1_top3_features": [
+        {
+          "feature": "DV_pressure_roll30m",
+          "share_pct": 77.03
+        },
+        {
+          "feature": "DV_pressure_roll120m",
+          "share_pct": 7.72
+        },
+        {
+          "feature": "TP2_roll30m",
+          "share_pct": 7.08
+        }
+      ],
+      "episodes": [
+        {
+          "start_idx": 128,
+          "end_idx": 155,
+          "start_ts": "2020-06-03 10:40:00",
+          "end_ts": "2020-06-03 12:55:00",
+          "alert_steps": 28
+        },
+        {
+          "start_idx": 677,
+          "end_idx": 1246,
+          "start_ts": "2020-06-05 10:20:00",
+          "end_ts": "2020-06-07 14:15:00",
+          "alert_steps": 570
+        },
+        {
+          "start_idx": 1247,
+          "end_idx": 1288,
+          "start_ts": "2020-06-08 11:45:00",
+          "end_ts": "2020-06-08 15:40:00",
+          "alert_steps": 42
+        }
+      ],
+      "end_to_end_csv_ms": 27.19
+    },
+    "unseen_f4_downstream_leak.csv": {
+      "csv": "unseen_f4_downstream_leak.csv",
+      "rows_processed": 552,
+      "time_span_start": "2020-07-13 18:00:00",
+      "time_span_end": "2020-07-16 06:00:00",
+      "min_health_score": 2.16,
+      "median_health_score": 91.39,
+      "alert_episodes_count": 2,
+      "total_alert_steps": 104,
+      "total_alert_minutes": 520,
+      "false_alarms_per_week_estimate": null,
+      "failure_markers": [
+        {
+          "failure_id": "F4_Jul15",
+          "failure_start_timestamp": "2020-07-15 14:30:00",
+          "failure_end_timestamp": "2020-07-15 19:00:00",
+          "ai_alert_timestamp": "2020-07-15 13:20:00",
+          "ai_lead_before_start_hours": 1.17,
+          "ai_lead_before_end_hours": 5.67,
+          "static_alarm_timestamp": "2020-07-15 17:10:00",
+          "static_lead_before_end_hours": 1.83,
+          "lead_time_gain_vs_static_hours": 3.84,
+          "onset_top3_features": [
+            {
+              "feature": "TP2_roll120m",
+              "share_pct": 32.38
+            },
+            {
+              "feature": "TP2_roll30m",
+              "share_pct": 27.98
+            },
+            {
+              "feature": "DV_eletric_roll120m",
+              "share_pct": 22.14
+            }
+          ]
+        }
+      ],
+      "ep1_top3_features": [
+        {
+          "feature": "DV_eletric_roll30m",
+          "share_pct": 70.25
+        },
+        {
+          "feature": "DV_eletric_roll120m",
+          "share_pct": 11.28
+        },
+        {
+          "feature": "Motor_current_roll30m",
+          "share_pct": 8.4
+        }
+      ],
+      "episodes": [
+        {
+          "start_idx": 104,
+          "end_idx": 123,
+          "start_ts": "2020-07-14 02:40:00",
+          "end_ts": "2020-07-14 04:15:00",
+          "alert_steps": 20
+        },
+        {
+          "start_idx": 351,
+          "end_idx": 434,
+          "start_ts": "2020-07-15 13:20:00",
+          "end_ts": "2020-07-15 20:15:00",
+          "alert_steps": 84
+        }
+      ],
+      "end_to_end_csv_ms": 7.8
+    },
+    "unseen_healthy_control_aug_14d.csv": {
+      "csv": "unseen_healthy_control_aug_14d.csv",
+      "rows_processed": 3593,
+      "time_span_start": "2020-08-05 08:20:00",
+      "time_span_end": "2020-08-18 23:55:00",
+      "min_health_score": 69.71,
+      "median_health_score": 98.84,
+      "alert_episodes_count": 0,
+      "total_alert_steps": 0,
+      "total_alert_minutes": 0,
+      "false_alarms_per_week_estimate": 0.0,
+      "failure_markers": [],
+      "ep1_top3_features": [],
+      "episodes": [],
+      "end_to_end_csv_ms": 10.59
+    },
+    "unseen_jun_aug_full.csv": {
+      "csv": "unseen_jun_aug_full.csv",
+      "rows_processed": 22134,
+      "time_span_start": "2020-06-01 00:30:00",
+      "time_span_end": "2020-09-01 03:55:00",
+      "min_health_score": 0.0,
+      "median_health_score": 98.61,
+      "alert_episodes_count": 13,
+      "total_alert_steps": 1714,
+      "total_alert_minutes": 8570,
+      "false_alarms_per_week_estimate": null,
+      "failure_markers": [
+        {
+          "failure_id": "F3_Jun05",
+          "failure_start_timestamp": "2020-06-05 10:00:00",
+          "failure_end_timestamp": "2020-06-07 14:30:00",
+          "ai_alert_timestamp": "2020-06-05 10:20:00",
+          "ai_lead_before_start_hours": -0.33,
+          "ai_lead_before_end_hours": 52.17,
+          "static_alarm_timestamp": "2020-06-06 20:05:00",
+          "static_lead_before_end_hours": 18.42,
+          "lead_time_gain_vs_static_hours": 33.75,
+          "onset_top3_features": [
+            {
+              "feature": "DV_pressure_roll30m",
+              "share_pct": 78.44
+            },
+            {
+              "feature": "DV_pressure_roll120m",
+              "share_pct": 9.78
+            },
+            {
+              "feature": "DV_eletric_roll30m",
+              "share_pct": 6.32
+            }
+          ]
+        },
+        {
+          "failure_id": "F4_Jul15",
+          "failure_start_timestamp": "2020-07-15 14:30:00",
+          "failure_end_timestamp": "2020-07-15 19:00:00",
+          "ai_alert_timestamp": "2020-07-15 13:20:00",
+          "ai_lead_before_start_hours": 1.17,
+          "ai_lead_before_end_hours": 5.67,
+          "static_alarm_timestamp": "2020-07-15 17:10:00",
+          "static_lead_before_end_hours": 1.83,
+          "lead_time_gain_vs_static_hours": 3.84,
+          "onset_top3_features": [
+            {
+              "feature": "TP2_roll120m",
+              "share_pct": 32.38
+            },
+            {
+              "feature": "TP2_roll30m",
+              "share_pct": 27.98
+            },
+            {
+              "feature": "DV_eletric_roll120m",
+              "share_pct": 22.14
+            }
+          ]
+        }
+      ],
+      "ep1_top3_features": [
+        {
+          "feature": "DV_pressure_roll30m",
+          "share_pct": 70.09
+        },
+        {
+          "feature": "TP2_roll30m",
+          "share_pct": 12.1
+        },
+        {
+          "feature": "DV_pressure_roll120m",
+          "share_pct": 7.38
+        }
+      ],
+      "episodes": [
+        {
+          "start_idx": 179,
+          "end_idx": 202,
+          "start_ts": "2020-06-01 15:25:00",
+          "end_ts": "2020-06-01 17:20:00",
+          "alert_steps": 24
+        },
+        {
+          "start_idx": 415,
+          "end_idx": 434,
+          "start_ts": "2020-06-02 19:45:00",
+          "end_ts": "2020-06-02 22:15:00",
+          "alert_steps": 20
+        },
+        {
+          "start_idx": 583,
+          "end_idx": 610,
+          "start_ts": "2020-06-03 10:40:00",
+          "end_ts": "2020-06-03 12:55:00",
+          "alert_steps": 28
+        },
+        {
+          "start_idx": 1132,
+          "end_idx": 1701,
+          "start_ts": "2020-06-05 10:20:00",
+          "end_ts": "2020-06-07 14:15:00",
+          "alert_steps": 570
+        },
+        {
+          "start_idx": 1702,
+          "end_idx": 1743,
+          "start_ts": "2020-06-08 11:45:00",
+          "end_ts": "2020-06-08 15:40:00",
+          "alert_steps": 42
+        },
+        {
+          "start_idx": 5409,
+          "end_idx": 6161,
+          "start_ts": "2020-06-22 15:55:00",
+          "end_ts": "2020-06-25 06:35:00",
+          "alert_steps": 753
+        },
+        {
+          "start_idx": 9146,
+          "end_idx": 9171,
+          "start_ts": "2020-07-08 18:30:00",
+          "end_ts": "2020-07-08 20:35:00",
+          "alert_steps": 26
+        },
+        {
+          "start_idx": 10344,
+          "end_idx": 10363,
+          "start_ts": "2020-07-14 02:40:00",
+          "end_ts": "2020-07-14 04:15:00",
+          "alert_steps": 20
+        },
+        {
+          "start_idx": 10591,
+          "end_idx": 10674,
+          "start_ts": "2020-07-15 13:20:00",
+          "end_ts": "2020-07-15 20:15:00",
+          "alert_steps": 84
+        },
+        {
+          "start_idx": 11025,
+          "end_idx": 11048,
+          "start_ts": "2020-07-17 05:00:00",
+          "end_ts": "2020-07-17 06:55:00",
+          "alert_steps": 24
+        },
+        {
+          "start_idx": 12494,
+          "end_idx": 12575,
+          "start_ts": "2020-07-22 07:30:00",
+          "end_ts": "2020-07-22 14:15:00",
+          "alert_steps": 82
+        },
+        {
+          "start_idx": 14572,
+          "end_idx": 14594,
+          "start_ts": "2020-07-31 01:55:00",
+          "end_ts": "2020-07-31 07:30:00",
+          "alert_steps": 23
+        },
+        {
+          "start_idx": 15345,
+          "end_idx": 15362,
+          "start_ts": "2020-08-03 13:35:00",
+          "end_ts": "2020-08-03 15:50:00",
+          "alert_steps": 18
+        }
+      ],
+      "end_to_end_csv_ms": 125.6
+    }
+  }
+}

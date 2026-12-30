@@ -1,0 +1,92 @@
+[
+  {
+    "column": "TP2_roll30m",
+    "base_sensor": "TP2",
+    "window_minutes": 30,
+    "subsystem": "Compressor Stage (APU Upstream)",
+    "feature_name": "Compressor Discharge Pressure (30-min Causal Mean)",
+    "unit": "bar",
+    "description": "30-minute baseline-padded causal rolling mean of TP2. Compressor outlet pressure prior to air-drying towers; rises continuously under stuck-load air leaks."
+  },
+  {
+    "column": "DV_pressure_roll30m",
+    "base_sensor": "DV_pressure",
+    "window_minutes": 30,
+    "subsystem": "Air-Dryer / Pneumatic Conditioning",
+    "feature_name": "Air-Dryer Tower Discharge Pressure Drop (30-min Causal Mean)",
+    "unit": "bar",
+    "description": "30-minute baseline-padded causal rolling mean of DV_pressure. Pressure drop across drying towers during discharge; stays near 0 bar during normal load and jumps to ~2 bar during APU/dryer leaks."
+  },
+  {
+    "column": "Oil_temperature_roll30m",
+    "base_sensor": "Oil_temperature",
+    "window_minutes": 30,
+    "subsystem": "Lubrication & Thermal Subsystem",
+    "feature_name": "Compressor Oil Temperature (30-min Causal Mean)",
+    "unit": "deg C",
+    "description": "30-minute baseline-padded causal rolling mean of Oil_temperature. Compressor sump oil temperature; climbs above 75\u201388 deg C under sustained air-leak overload."
+  },
+  {
+    "column": "Motor_current_roll30m",
+    "base_sensor": "Motor_current",
+    "window_minutes": 30,
+    "subsystem": "Electric Drive Motor",
+    "feature_name": "Three-Phase Motor Phase Current (30-min Causal Mean)",
+    "unit": "A",
+    "description": "30-minute baseline-padded causal rolling mean of Motor_current. Single-phase motor current (~0 A off, ~4 A offloaded, ~5.5\u20137 A under load); tracks sustained mechanical effort."
+  },
+  {
+    "column": "DV_eletric_roll30m",
+    "base_sensor": "DV_eletric",
+    "window_minutes": 30,
+    "subsystem": "Pneumatic Control & Load Valves",
+    "feature_name": "Outlet Valve Load Duty Cycle (30-min Causal Mean)",
+    "unit": "duty ratio (0-1)",
+    "description": "30-minute baseline-padded causal rolling mean of DV_eletric. Fraction of each 5-min bar with compressor outlet valve energized under load (normal ~0.08\u20130.18; leaks ~0.50\u20131.00)."
+  },
+  {
+    "column": "TP2_roll120m",
+    "base_sensor": "TP2",
+    "window_minutes": 120,
+    "subsystem": "Compressor Stage (APU Upstream)",
+    "feature_name": "Compressor Discharge Pressure (120-min Causal Mean)",
+    "unit": "bar",
+    "description": "120-minute baseline-padded causal rolling mean of TP2. Compressor outlet pressure prior to air-drying towers; rises continuously under stuck-load air leaks."
+  },
+  {
+    "column": "DV_pressure_roll120m",
+    "base_sensor": "DV_pressure",
+    "window_minutes": 120,
+    "subsystem": "Air-Dryer / Pneumatic Conditioning",
+    "feature_name": "Air-Dryer Tower Discharge Pressure Drop (120-min Causal Mean)",
+    "unit": "bar",
+    "description": "120-minute baseline-padded causal rolling mean of DV_pressure. Pressure drop across drying towers during discharge; stays near 0 bar during normal load and jumps to ~2 bar during APU/dryer leaks."
+  },
+  {
+    "column": "Oil_temperature_roll120m",
+    "base_sensor": "Oil_temperature",
+    "window_minutes": 120,
+    "subsystem": "Lubrication & Thermal Subsystem",
+    "feature_name": "Compressor Oil Temperature (120-min Causal Mean)",
+    "unit": "deg C",
+    "description": "120-minute baseline-padded causal rolling mean of Oil_temperature. Compressor sump oil temperature; climbs above 75\u201388 deg C under sustained air-leak overload."
+  },
+  {
+    "column": "Motor_current_roll120m",
+    "base_sensor": "Motor_current",
+    "window_minutes": 120,
+    "subsystem": "Electric Drive Motor",
+    "feature_name": "Three-Phase Motor Phase Current (120-min Causal Mean)",
+    "unit": "A",
+    "description": "120-minute baseline-padded causal rolling mean of Motor_current. Single-phase motor current (~0 A off, ~4 A offloaded, ~5.5\u20137 A under load); tracks sustained mechanical effort."
+  },
+  {
+    "column": "DV_eletric_roll120m",
+    "base_sensor": "DV_eletric",
+    "window_minutes": 120,
+    "subsystem": "Pneumatic Control & Load Valves",
+    "feature_name": "Outlet Valve Load Duty Cycle (120-min Causal Mean)",
+    "unit": "duty ratio (0-1)",
+    "description": "120-minute baseline-padded causal rolling mean of DV_eletric. Fraction of each 5-min bar with compressor outlet valve energized under load (normal ~0.08\u20130.18; leaks ~0.50\u20131.00)."
+  }
+]

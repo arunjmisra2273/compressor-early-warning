@@ -1,0 +1,121 @@
+{
+  "pack_id": "compressor_2",
+  "base_sensors": [
+    "TP2",
+    "DV_pressure",
+    "Oil_temperature",
+    "Motor_current",
+    "DV_eletric"
+  ],
+  "rolling_windows_minutes": [
+    30,
+    120
+  ],
+  "rolling_method": "causal_time_window_baseline_padded",
+  "rolling_pad_means": {
+    "TP2": 0.750436,
+    "DV_pressure": -0.014496,
+    "Oil_temperature": 58.491793,
+    "Motor_current": 1.502468,
+    "DV_eletric": 0.085085
+  },
+  "active_features": [
+    "TP2_roll30m",
+    "DV_pressure_roll30m",
+    "Oil_temperature_roll30m",
+    "Motor_current_roll30m",
+    "DV_eletric_roll30m",
+    "TP2_roll120m",
+    "DV_pressure_roll120m",
+    "Oil_temperature_roll120m",
+    "Motor_current_roll120m",
+    "DV_eletric_roll120m"
+  ],
+  "dropped_columns": [
+    "timestamp",
+    "machine_status",
+    "TP3",
+    "Reservoirs",
+    "H1",
+    "COMP",
+    "MPG",
+    "Oil_level",
+    "Towers",
+    "Pressure_switch",
+    "Caudal_impulses",
+    "LPS"
+  ],
+  "sampling_interval_minutes": 5,
+  "off_state_filter": null,
+  "off_state_policy": "Standby / motor-off bars (Motor_current ~ 0 A) modeled explicitly as healthy operation.",
+  "imputation": {
+    "ffill_limit": 3,
+    "base_sensor_frozen_medians": {
+      "TP2": -0.012,
+      "DV_pressure": -0.021667,
+      "Oil_temperature": 57.9195,
+      "Motor_current": 0.220375,
+      "DV_eletric": 0.0
+    },
+    "frozen_medians": [
+      0.750524,
+      -0.014495,
+      58.492002,
+      1.50259,
+      0.085094,
+      0.750527,
+      -0.014494,
+      58.492051,
+      1.50263,
+      0.085094
+    ]
+  },
+  "scaler": {
+    "type": "standard_mean_std_physical_floor",
+    "center": [
+      0.750524,
+      -0.014495,
+      58.492002,
+      1.50259,
+      0.085094,
+      0.750527,
+      -0.014494,
+      58.492051,
+      1.50263,
+      0.085094
+    ],
+    "scale": [
+      1.0,
+      0.15,
+      5.0,
+      1.0,
+      0.12,
+      1.0,
+      0.15,
+      5.0,
+      1.0,
+      0.12
+    ],
+    "clip_bound": 12.0
+  },
+  "window_len": 1,
+  "split_provenance": {
+    "guarantee": "All imputers, baseline-padded rolling means, standard scalers, Ledoit-Wolf Mahalanobis ZCA weights, causal health calibration constants (p50, scale, z_alert, k), and Static TP3 < 8.0 bar baseline stats were fitted strictly on clean healthy operating periods inside Feb 01 \u2013 May 31, 2020 (Train: Feb 01 \u2013 May 08; Val Healthy: May 09 \u2013 May 31). 100% of Jun 01 \u2013 Sep 01, 2020 (22,134 5-min bars, 92.17 days, containing official air-leak Failures #3 and #4 plus the locked 14-day peak-summer healthy control Aug 05 \u2013 Aug 19) was locked out prior to preprocessing, training, and calibration.",
+    "train_healthy": {
+      "date_range": "2020-02-01 00:00:00 to 2020-05-08 23:55:00 (clean healthy bars excl. official F1 & sustained Feb-May leaks +/- 4h)",
+      "active_5min_bars": 19738
+    },
+    "validation_healthy": {
+      "date_range": "2020-05-09 00:00:00 to 2020-05-31 23:55:00 (clean healthy bars excl. official F2 & sustained leaks +/- 4h)",
+      "active_5min_bars": 3227
+    },
+    "locked_unseen_test": {
+      "full_span": "2020-06-01 00:00:00 to 2020-09-01 03:55:00 (22,134 5-min bars, 92.17 days, 0 rows touched prior to evaluation)",
+      "official_unseen_failures": [
+        "F3_Jun05: 2020-06-05 10:00:00 -> 2020-06-07 14:30:00 (Air Leak, High stress, Maintenance Jun 8 16:00)",
+        "F4_Jul15: 2020-07-15 14:30:00 -> 2020-07-15 19:00:00 (Air Leak, High stress, Maintenance Jul 16 00:00)"
+      ],
+      "healthy_control_14d": "2020-08-05 00:00:00 to 2020-08-19 00:00:00 (3,593 5-min bars, peak summer, zero failures)"
+    }
+  }
+}
