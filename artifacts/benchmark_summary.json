@@ -4,7 +4,7 @@
     "sensor": "TP3",
     "operator": "<",
     "static_tp3_threshold_bar": 8.0,
-    "train_healthy_tp3_p01_bar": 8.1797,
+    "train_healthy_tp3_p01_bar": 8.1831,
     "persistence_steps": 6,
     "persistence_minutes": 30
   },
@@ -154,27 +154,27 @@
     "pca": {
       "label": "PCA Reconstruction (JSON)",
       "artifact_file": "pca_model.json",
-      "artifact_kb": 4.61,
-      "cpu_score_unseen_ms": 13.44,
+      "artifact_kb": 3.18,
+      "cpu_score_unseen_ms": 12.33,
       "calibrator": {
-        "p50": 0.009096,
-        "scale": 0.011696,
-        "z_alert": 52.040921,
-        "k": 0.008278,
+        "p50": 0.009108,
+        "scale": 0.011826,
+        "z_alert": 179.576584,
+        "k": 0.002399,
         "ema_span_steps": 6,
         "ema_span_minutes": 30,
         "alert_threshold": 65.0,
         "persistence_steps": 6,
         "persistence_minutes": 30,
         "cooldown_hours": 6.0,
-        "val_healthy_p998_z_smooth": 43.3674,
-        "val_healthy_max_z_smooth": 61.2022,
+        "val_healthy_p998_z_smooth": 143.6613,
+        "val_healthy_max_z_smooth": 221.5245,
         "static_alarm_baseline": {
           "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
           "sensor": "TP3",
           "operator": "<",
           "static_tp3_threshold_bar": 8.0,
-          "train_healthy_tp3_p01_bar": 8.1797,
+          "train_healthy_tp3_p01_bar": 8.1831,
           "persistence_steps": 6,
           "persistence_minutes": 30
         }
@@ -182,973 +182,91 @@
       "unseen_full": {
         "rows": 22134,
         "min_health": 0.0,
-        "median_health": 99.51,
-        "total_alert_steps": 2007,
-        "total_alert_minutes": 10035,
-        "episodes_count": 40,
-        "non_failure_episodes_count": 34,
-        "non_failure_fa_per_week": 2.583,
+        "median_health": 99.85,
+        "total_alert_steps": 1725,
+        "total_alert_minutes": 8625,
+        "episodes_count": 13,
+        "non_failure_episodes_count": 8,
+        "non_failure_fa_per_week": 0.608,
         "non_failure_episodes": [
-          {
-            "start_idx": 178,
-            "end_idx": 208,
-            "start_ts": "2020-06-01 15:20:00",
-            "end_ts": "2020-06-01 17:50:00",
-            "alert_steps": 31
-          },
-          {
-            "start_idx": 412,
-            "end_idx": 434,
-            "start_ts": "2020-06-02 19:30:00",
-            "end_ts": "2020-06-02 22:15:00",
-            "alert_steps": 23
-          },
-          {
-            "start_idx": 2089,
-            "end_idx": 2092,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 01:40:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4220,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:35:00",
-            "alert_steps": 21
-          },
-          {
-            "start_idx": 5018,
-            "end_idx": 5022,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:10:00",
-            "alert_steps": 5
-          },
-          {
-            "start_idx": 5256,
-            "end_idx": 5258,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:15:00",
-            "alert_steps": 3
-          },
-          {
-            "start_idx": 5410,
-            "end_idx": 6157,
-            "start_ts": "2020-06-22 16:00:00",
-            "end_ts": "2020-06-25 06:15:00",
-            "alert_steps": 748
-          },
-          {
-            "start_idx": 6769,
-            "end_idx": 6782,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:35:00",
-            "alert_steps": 14
-          },
-          {
-            "start_idx": 8867,
-            "end_idx": 8882,
-            "start_ts": "2020-07-06 09:55:00",
-            "end_ts": "2020-07-06 16:30:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 9064,
-            "end_idx": 9071,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:10:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 9113,
-            "end_idx": 9168,
-            "start_ts": "2020-07-08 15:45:00",
-            "end_ts": "2020-07-08 20:20:00",
-            "alert_steps": 27
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9468,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:05:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9724,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 06:55:00",
-            "alert_steps": 24
-          },
-          {
-            "start_idx": 9881,
-            "end_idx": 9892,
-            "start_ts": "2020-07-12 04:50:00",
-            "end_ts": "2020-07-12 05:45:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 11023,
-            "end_idx": 11053,
-            "start_ts": "2020-07-17 04:50:00",
-            "end_ts": "2020-07-17 07:20:00",
-            "alert_steps": 31
-          },
-          {
-            "start_idx": 11277,
-            "end_idx": 11277,
-            "start_ts": "2020-07-18 02:05:00",
-            "end_ts": "2020-07-18 02:05:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 12491,
-            "end_idx": 12584,
-            "start_ts": "2020-07-22 07:15:00",
-            "end_ts": "2020-07-22 15:00:00",
-            "alert_steps": 94
-          },
-          {
-            "start_idx": 12938,
-            "end_idx": 12943,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 01:50:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 13167,
-            "end_idx": 13168,
-            "start_ts": "2020-07-25 03:00:00",
-            "end_ts": "2020-07-25 03:05:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 13371,
-            "end_idx": 13374,
-            "start_ts": "2020-07-26 04:50:00",
-            "end_ts": "2020-07-26 05:05:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 13588,
-            "end_idx": 13598,
-            "start_ts": "2020-07-27 04:00:00",
-            "end_ts": "2020-07-27 04:50:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 13845,
-            "end_idx": 13848,
-            "start_ts": "2020-07-28 04:05:00",
-            "end_ts": "2020-07-28 04:20:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14097,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:00:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14593,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:25:00",
-            "alert_steps": 37
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15356,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:20:00",
-            "alert_steps": 25
-          },
-          {
-            "start_idx": 15558,
-            "end_idx": 15577,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:20:00",
-            "alert_steps": 20
-          },
-          {
-            "start_idx": 15849,
-            "end_idx": 15852,
-            "start_ts": "2020-08-06 09:10:00",
-            "end_ts": "2020-08-06 09:25:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 17365,
-            "end_idx": 17375,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:45:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 18173,
-            "end_idx": 18187,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 02:05:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 18402,
-            "end_idx": 18408,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 03:45:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 18608,
-            "end_idx": 18617,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:45:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19403,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:25:00",
-            "alert_steps": 5
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20064,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 19:40:00",
-            "alert_steps": 6
-          }
-        ],
-        "episodes": [
-          {
-            "start_idx": 178,
-            "end_idx": 208,
-            "start_ts": "2020-06-01 15:20:00",
-            "end_ts": "2020-06-01 17:50:00",
-            "alert_steps": 31
-          },
-          {
-            "start_idx": 412,
-            "end_idx": 434,
-            "start_ts": "2020-06-02 19:30:00",
-            "end_ts": "2020-06-02 22:15:00",
-            "alert_steps": 23
-          },
-          {
-            "start_idx": 582,
-            "end_idx": 616,
-            "start_ts": "2020-06-03 10:35:00",
-            "end_ts": "2020-06-03 13:25:00",
-            "alert_steps": 35
-          },
-          {
-            "start_idx": 1131,
-            "end_idx": 1701,
-            "start_ts": "2020-06-05 10:15:00",
-            "end_ts": "2020-06-07 14:15:00",
-            "alert_steps": 571
-          },
-          {
-            "start_idx": 1702,
-            "end_idx": 1745,
-            "start_ts": "2020-06-08 11:45:00",
-            "end_ts": "2020-06-08 15:50:00",
-            "alert_steps": 44
-          },
-          {
-            "start_idx": 2089,
-            "end_idx": 2092,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 01:40:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4220,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:35:00",
-            "alert_steps": 21
-          },
-          {
-            "start_idx": 5018,
-            "end_idx": 5022,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:10:00",
-            "alert_steps": 5
-          },
-          {
-            "start_idx": 5256,
-            "end_idx": 5258,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:15:00",
-            "alert_steps": 3
-          },
-          {
-            "start_idx": 5410,
-            "end_idx": 6157,
-            "start_ts": "2020-06-22 16:00:00",
-            "end_ts": "2020-06-25 06:15:00",
-            "alert_steps": 748
-          },
-          {
-            "start_idx": 6769,
-            "end_idx": 6782,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:35:00",
-            "alert_steps": 14
-          },
-          {
-            "start_idx": 8867,
-            "end_idx": 8882,
-            "start_ts": "2020-07-06 09:55:00",
-            "end_ts": "2020-07-06 16:30:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 9064,
-            "end_idx": 9071,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:10:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 9113,
-            "end_idx": 9168,
-            "start_ts": "2020-07-08 15:45:00",
-            "end_ts": "2020-07-08 20:20:00",
-            "alert_steps": 27
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9468,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:05:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9724,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 06:55:00",
-            "alert_steps": 24
-          },
-          {
-            "start_idx": 9881,
-            "end_idx": 9892,
-            "start_ts": "2020-07-12 04:50:00",
-            "end_ts": "2020-07-12 05:45:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 10205,
-            "end_idx": 10210,
-            "start_ts": "2020-07-13 15:05:00",
-            "end_ts": "2020-07-13 15:30:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 10342,
-            "end_idx": 10370,
-            "start_ts": "2020-07-14 02:30:00",
-            "end_ts": "2020-07-14 04:50:00",
-            "alert_steps": 29
-          },
-          {
-            "start_idx": 10601,
-            "end_idx": 10674,
-            "start_ts": "2020-07-15 14:10:00",
-            "end_ts": "2020-07-15 20:15:00",
-            "alert_steps": 74
-          },
-          {
-            "start_idx": 11023,
-            "end_idx": 11053,
-            "start_ts": "2020-07-17 04:50:00",
-            "end_ts": "2020-07-17 07:20:00",
-            "alert_steps": 31
-          },
-          {
-            "start_idx": 11277,
-            "end_idx": 11277,
-            "start_ts": "2020-07-18 02:05:00",
-            "end_ts": "2020-07-18 02:05:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 12491,
-            "end_idx": 12584,
-            "start_ts": "2020-07-22 07:15:00",
-            "end_ts": "2020-07-22 15:00:00",
-            "alert_steps": 94
-          },
-          {
-            "start_idx": 12938,
-            "end_idx": 12943,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 01:50:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 13167,
-            "end_idx": 13168,
-            "start_ts": "2020-07-25 03:00:00",
-            "end_ts": "2020-07-25 03:05:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 13371,
-            "end_idx": 13374,
-            "start_ts": "2020-07-26 04:50:00",
-            "end_ts": "2020-07-26 05:05:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 13588,
-            "end_idx": 13598,
-            "start_ts": "2020-07-27 04:00:00",
-            "end_ts": "2020-07-27 04:50:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 13845,
-            "end_idx": 13848,
-            "start_ts": "2020-07-28 04:05:00",
-            "end_ts": "2020-07-28 04:20:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14097,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:00:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14593,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:25:00",
-            "alert_steps": 37
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15356,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:20:00",
-            "alert_steps": 25
-          },
-          {
-            "start_idx": 15558,
-            "end_idx": 15577,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:20:00",
-            "alert_steps": 20
-          },
-          {
-            "start_idx": 15849,
-            "end_idx": 15852,
-            "start_ts": "2020-08-06 09:10:00",
-            "end_ts": "2020-08-06 09:25:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 17365,
-            "end_idx": 17375,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:45:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 18173,
-            "end_idx": 18187,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 02:05:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 18402,
-            "end_idx": 18408,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 03:45:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 18608,
-            "end_idx": 18617,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:45:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19403,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:25:00",
-            "alert_steps": 5
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20064,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 19:40:00",
-            "alert_steps": 6
-          }
-        ],
-        "F3_Jun05": {
-          "detected": true,
-          "alert_timestamp": "2020-06-03 10:35:00",
-          "episode_end_timestamp": "2020-06-03 13:25:00",
-          "episode_alert_steps": 35,
-          "lead_before_start_hours": 47.42,
-          "lead_before_end_hours": 99.92,
-          "top3_features": [
-            {
-              "feature": "DV_pressure_roll30m",
-              "share_pct": 69.54
-            },
-            {
-              "feature": "Oil_temperature_roll120m",
-              "share_pct": 9.3
-            },
-            {
-              "feature": "Oil_temperature_roll30m",
-              "share_pct": 9.16
-            }
-          ]
-        },
-        "F3_gain_vs_static_hours": 81.5,
-        "F4_Jul15": {
-          "detected": true,
-          "alert_timestamp": "2020-07-13 15:05:00",
-          "episode_end_timestamp": "2020-07-13 15:30:00",
-          "episode_alert_steps": 6,
-          "lead_before_start_hours": 47.42,
-          "lead_before_end_hours": 51.92,
-          "top3_features": [
-            {
-              "feature": "TP2_roll120m",
-              "share_pct": 27.08
-            },
-            {
-              "feature": "DV_eletric_roll30m",
-              "share_pct": 26.24
-            },
-            {
-              "feature": "DV_eletric_roll120m",
-              "share_pct": 14.32
-            }
-          ]
-        },
-        "F4_gain_vs_static_hours": 50.09,
-        "F4_ramp_monotonicity_spearman": 0.8111
-      },
-      "hc_a_jun12_jun26": {
-        "rows": 3741,
-        "start": "2020-06-12 00:55:00",
-        "end": "2020-06-25 23:55:00",
-        "min_health": 0.0,
-        "median_health": 99.08,
-        "alert_steps": 778,
-        "episodes_count": 5,
-        "false_alarms_per_week": 2.507
-      },
-      "hc_b_aug05_aug19": {
-        "rows": 3593,
-        "start": "2020-08-05 08:20:00",
-        "end": "2020-08-18 23:55:00",
-        "min_health": 0.0,
-        "median_health": 99.72,
-        "alert_steps": 67,
-        "episodes_count": 6,
-        "false_alarms_per_week": 3.077
-      },
-      "val_F1_Apr18": {
-        "detected": true,
-        "alert_timestamp": "2020-04-17 05:00:00",
-        "episode_end_timestamp": "2020-04-17 05:20:00",
-        "episode_alert_steps": 5,
-        "lead_before_start_hours": 19.0,
-        "lead_before_end_hours": 42.98,
-        "top3_features": [
-          {
-            "feature": "DV_eletric_roll30m",
-            "share_pct": 24.14
-          },
-          {
-            "feature": "TP2_roll120m",
-            "share_pct": 20.45
-          },
-          {
-            "feature": "DV_pressure_roll120m",
-            "share_pct": 17.74
-          }
-        ]
-      },
-      "val_F2_May29": {
-        "detected": true,
-        "alert_timestamp": "2020-05-29 04:50:00",
-        "episode_end_timestamp": "2020-05-29 04:50:00",
-        "episode_alert_steps": 1,
-        "lead_before_start_hours": 18.67,
-        "lead_before_end_hours": 25.17,
-        "top3_features": [
-          {
-            "feature": "Motor_current_roll120m",
-            "share_pct": 28.18
-          },
-          {
-            "feature": "TP3_roll120m",
-            "share_pct": 21.61
-          },
-          {
-            "feature": "TP2_roll120m",
-            "share_pct": 21.45
-          }
-        ]
-      }
-    },
-    "mahalanobis": {
-      "label": "Ledoit-Wolf Mahalanobis ZCA (JSON)",
-      "artifact_file": "mahalanobis_model.json",
-      "artifact_kb": 3.07,
-      "cpu_score_unseen_ms": 9.63,
-      "calibrator": {
-        "p50": 3.651223,
-        "scale": 3.155341,
-        "z_alert": 33.324901,
-        "k": 0.012927,
-        "ema_span_steps": 6,
-        "ema_span_minutes": 30,
-        "alert_threshold": 65.0,
-        "persistence_steps": 6,
-        "persistence_minutes": 30,
-        "cooldown_hours": 6.0,
-        "val_healthy_p998_z_smooth": 27.7708,
-        "val_healthy_max_z_smooth": 27.7708,
-        "static_alarm_baseline": {
-          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
-          "sensor": "TP3",
-          "operator": "<",
-          "static_tp3_threshold_bar": 8.0,
-          "train_healthy_tp3_p01_bar": 8.1797,
-          "persistence_steps": 6,
-          "persistence_minutes": 30
-        }
-      },
-      "unseen_full": {
-        "rows": 22134,
-        "min_health": 0.0,
-        "median_health": 98.26,
-        "total_alert_steps": 2063,
-        "total_alert_minutes": 10315,
-        "episodes_count": 44,
-        "non_failure_episodes_count": 37,
-        "non_failure_fa_per_week": 2.811,
-        "non_failure_episodes": [
-          {
-            "start_idx": 5,
-            "end_idx": 5,
-            "start_ts": "2020-06-01 00:55:00",
-            "end_ts": "2020-06-01 00:55:00",
-            "alert_steps": 1
-          },
           {
             "start_idx": 179,
-            "end_idx": 203,
+            "end_idx": 204,
             "start_ts": "2020-06-01 15:25:00",
-            "end_ts": "2020-06-01 17:25:00",
-            "alert_steps": 25
-          },
-          {
-            "start_idx": 414,
-            "end_idx": 430,
-            "start_ts": "2020-06-02 19:40:00",
-            "end_ts": "2020-06-02 21:55:00",
-            "alert_steps": 17
-          },
-          {
-            "start_idx": 2089,
-            "end_idx": 2095,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 01:55:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4221,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:40:00",
-            "alert_steps": 22
-          },
-          {
-            "start_idx": 5018,
-            "end_idx": 5024,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 5256,
-            "end_idx": 5261,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:30:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 5408,
-            "end_idx": 6163,
-            "start_ts": "2020-06-22 15:50:00",
-            "end_ts": "2020-06-25 06:45:00",
-            "alert_steps": 756
-          },
-          {
-            "start_idx": 6769,
-            "end_idx": 6781,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:30:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 8867,
-            "end_idx": 8884,
-            "start_ts": "2020-07-06 09:55:00",
-            "end_ts": "2020-07-06 16:40:00",
-            "alert_steps": 18
-          },
-          {
-            "start_idx": 9064,
-            "end_idx": 9078,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:45:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 9113,
-            "end_idx": 9173,
-            "start_ts": "2020-07-08 15:45:00",
-            "end_ts": "2020-07-08 20:45:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9470,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:15:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9723,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 06:50:00",
-            "alert_steps": 23
-          },
-          {
-            "start_idx": 9881,
-            "end_idx": 9893,
-            "start_ts": "2020-07-12 04:50:00",
-            "end_ts": "2020-07-12 05:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 11023,
-            "end_idx": 11053,
-            "start_ts": "2020-07-17 04:50:00",
-            "end_ts": "2020-07-17 07:20:00",
-            "alert_steps": 31
-          },
-          {
-            "start_idx": 12493,
-            "end_idx": 12577,
-            "start_ts": "2020-07-22 07:25:00",
-            "end_ts": "2020-07-22 14:25:00",
-            "alert_steps": 85
-          },
-          {
-            "start_idx": 12938,
-            "end_idx": 12945,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 02:00:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 13167,
-            "end_idx": 13172,
-            "start_ts": "2020-07-25 03:00:00",
-            "end_ts": "2020-07-25 03:25:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 13371,
-            "end_idx": 13377,
-            "start_ts": "2020-07-26 04:50:00",
-            "end_ts": "2020-07-26 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 13586,
-            "end_idx": 13598,
-            "start_ts": "2020-07-27 03:50:00",
-            "end_ts": "2020-07-27 04:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14098,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:05:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14592,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:20:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15357,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:25:00",
+            "end_ts": "2020-06-01 17:30:00",
             "alert_steps": 26
           },
           {
-            "start_idx": 15558,
-            "end_idx": 15574,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:05:00",
-            "alert_steps": 17
+            "start_idx": 414,
+            "end_idx": 438,
+            "start_ts": "2020-06-02 19:40:00",
+            "end_ts": "2020-06-02 22:35:00",
+            "alert_steps": 25
           },
           {
-            "start_idx": 16606,
-            "end_idx": 16607,
-            "start_ts": "2020-08-09 05:00:00",
-            "end_ts": "2020-08-09 05:05:00",
-            "alert_steps": 2
+            "start_idx": 5412,
+            "end_idx": 6158,
+            "start_ts": "2020-06-22 16:10:00",
+            "end_ts": "2020-06-25 06:20:00",
+            "alert_steps": 747
           },
           {
-            "start_idx": 17365,
-            "end_idx": 17375,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:45:00",
-            "alert_steps": 11
+            "start_idx": 9146,
+            "end_idx": 9169,
+            "start_ts": "2020-07-08 18:30:00",
+            "end_ts": "2020-07-08 20:25:00",
+            "alert_steps": 24
           },
           {
-            "start_idx": 18173,
-            "end_idx": 18185,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 01:55:00",
-            "alert_steps": 13
+            "start_idx": 11024,
+            "end_idx": 11048,
+            "start_ts": "2020-07-17 04:55:00",
+            "end_ts": "2020-07-17 06:55:00",
+            "alert_steps": 25
           },
           {
-            "start_idx": 18402,
-            "end_idx": 18409,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 03:50:00",
-            "alert_steps": 8
+            "start_idx": 12492,
+            "end_idx": 12580,
+            "start_ts": "2020-07-22 07:20:00",
+            "end_ts": "2020-07-22 14:40:00",
+            "alert_steps": 89
           },
           {
-            "start_idx": 18608,
-            "end_idx": 18617,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:45:00",
-            "alert_steps": 10
+            "start_idx": 14572,
+            "end_idx": 14597,
+            "start_ts": "2020-07-31 01:55:00",
+            "end_ts": "2020-07-31 07:45:00",
+            "alert_steps": 26
           },
           {
-            "start_idx": 19390,
-            "end_idx": 19392,
-            "start_ts": "2020-08-19 23:50:00",
-            "end_ts": "2020-08-20 00:00:00",
-            "alert_steps": 3
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19406,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:40:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 19590,
-            "end_idx": 19591,
-            "start_ts": "2020-08-21 04:00:00",
-            "end_ts": "2020-08-21 04:05:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20065,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 19:45:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 20630,
-            "end_idx": 20633,
-            "start_ts": "2020-08-26 02:25:00",
-            "end_ts": "2020-08-26 02:40:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 22120,
-            "end_idx": 22121,
-            "start_ts": "2020-09-01 02:50:00",
-            "end_ts": "2020-09-01 02:55:00",
-            "alert_steps": 2
+            "start_idx": 15344,
+            "end_idx": 15366,
+            "start_ts": "2020-08-03 10:25:00",
+            "end_ts": "2020-08-03 16:10:00",
+            "alert_steps": 23
           }
         ],
         "episodes": [
           {
-            "start_idx": 5,
-            "end_idx": 5,
-            "start_ts": "2020-06-01 00:55:00",
-            "end_ts": "2020-06-01 00:55:00",
-            "alert_steps": 1
-          },
-          {
             "start_idx": 179,
-            "end_idx": 203,
+            "end_idx": 204,
             "start_ts": "2020-06-01 15:25:00",
-            "end_ts": "2020-06-01 17:25:00",
-            "alert_steps": 25
+            "end_ts": "2020-06-01 17:30:00",
+            "alert_steps": 26
           },
           {
             "start_idx": 414,
-            "end_idx": 430,
+            "end_idx": 438,
             "start_ts": "2020-06-02 19:40:00",
-            "end_ts": "2020-06-02 21:55:00",
-            "alert_steps": 17
+            "end_ts": "2020-06-02 22:35:00",
+            "alert_steps": 25
           },
           {
             "start_idx": 583,
-            "end_idx": 611,
+            "end_idx": 613,
             "start_ts": "2020-06-03 10:40:00",
-            "end_ts": "2020-06-03 13:00:00",
-            "alert_steps": 29
+            "end_ts": "2020-06-03 13:10:00",
+            "alert_steps": 31
           },
           {
             "start_idx": 1132,
@@ -1159,815 +277,24 @@
           },
           {
             "start_idx": 1702,
-            "end_idx": 1741,
+            "end_idx": 1745,
             "start_ts": "2020-06-08 11:45:00",
-            "end_ts": "2020-06-08 15:30:00",
-            "alert_steps": 40
+            "end_ts": "2020-06-08 15:50:00",
+            "alert_steps": 44
           },
           {
-            "start_idx": 2089,
-            "end_idx": 2095,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 01:55:00",
-            "alert_steps": 7
+            "start_idx": 5412,
+            "end_idx": 6158,
+            "start_ts": "2020-06-22 16:10:00",
+            "end_ts": "2020-06-25 06:20:00",
+            "alert_steps": 747
           },
           {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4221,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:40:00",
-            "alert_steps": 22
-          },
-          {
-            "start_idx": 5018,
-            "end_idx": 5024,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 5256,
-            "end_idx": 5261,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:30:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 5408,
-            "end_idx": 6163,
-            "start_ts": "2020-06-22 15:50:00",
-            "end_ts": "2020-06-25 06:45:00",
-            "alert_steps": 756
-          },
-          {
-            "start_idx": 6769,
-            "end_idx": 6781,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:30:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 8867,
-            "end_idx": 8884,
-            "start_ts": "2020-07-06 09:55:00",
-            "end_ts": "2020-07-06 16:40:00",
-            "alert_steps": 18
-          },
-          {
-            "start_idx": 9064,
-            "end_idx": 9078,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:45:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 9113,
-            "end_idx": 9173,
-            "start_ts": "2020-07-08 15:45:00",
-            "end_ts": "2020-07-08 20:45:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9470,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:15:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9723,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 06:50:00",
-            "alert_steps": 23
-          },
-          {
-            "start_idx": 9881,
-            "end_idx": 9893,
-            "start_ts": "2020-07-12 04:50:00",
-            "end_ts": "2020-07-12 05:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 10205,
-            "end_idx": 10211,
-            "start_ts": "2020-07-13 15:05:00",
-            "end_ts": "2020-07-13 15:35:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 10344,
-            "end_idx": 10366,
-            "start_ts": "2020-07-14 02:40:00",
-            "end_ts": "2020-07-14 04:30:00",
-            "alert_steps": 23
-          },
-          {
-            "start_idx": 10405,
-            "end_idx": 10408,
-            "start_ts": "2020-07-14 21:50:00",
-            "end_ts": "2020-07-14 22:05:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 10576,
-            "end_idx": 10678,
-            "start_ts": "2020-07-15 12:05:00",
-            "end_ts": "2020-07-15 20:35:00",
-            "alert_steps": 103
-          },
-          {
-            "start_idx": 11023,
-            "end_idx": 11053,
-            "start_ts": "2020-07-17 04:50:00",
-            "end_ts": "2020-07-17 07:20:00",
-            "alert_steps": 31
-          },
-          {
-            "start_idx": 12493,
-            "end_idx": 12577,
-            "start_ts": "2020-07-22 07:25:00",
-            "end_ts": "2020-07-22 14:25:00",
-            "alert_steps": 85
-          },
-          {
-            "start_idx": 12938,
-            "end_idx": 12945,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 02:00:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 13167,
-            "end_idx": 13172,
-            "start_ts": "2020-07-25 03:00:00",
-            "end_ts": "2020-07-25 03:25:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 13371,
-            "end_idx": 13377,
-            "start_ts": "2020-07-26 04:50:00",
-            "end_ts": "2020-07-26 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 13586,
-            "end_idx": 13598,
-            "start_ts": "2020-07-27 03:50:00",
-            "end_ts": "2020-07-27 04:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14098,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:05:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14592,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:20:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15357,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:25:00",
-            "alert_steps": 26
-          },
-          {
-            "start_idx": 15558,
-            "end_idx": 15574,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:05:00",
-            "alert_steps": 17
-          },
-          {
-            "start_idx": 16606,
-            "end_idx": 16607,
-            "start_ts": "2020-08-09 05:00:00",
-            "end_ts": "2020-08-09 05:05:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 17365,
-            "end_idx": 17375,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:45:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 18173,
-            "end_idx": 18185,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 01:55:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 18402,
-            "end_idx": 18409,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 03:50:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 18608,
-            "end_idx": 18617,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:45:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 19390,
-            "end_idx": 19392,
-            "start_ts": "2020-08-19 23:50:00",
-            "end_ts": "2020-08-20 00:00:00",
-            "alert_steps": 3
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19406,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:40:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 19590,
-            "end_idx": 19591,
-            "start_ts": "2020-08-21 04:00:00",
-            "end_ts": "2020-08-21 04:05:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20065,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 19:45:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 20630,
-            "end_idx": 20633,
-            "start_ts": "2020-08-26 02:25:00",
-            "end_ts": "2020-08-26 02:40:00",
-            "alert_steps": 4
-          },
-          {
-            "start_idx": 22120,
-            "end_idx": 22121,
-            "start_ts": "2020-09-01 02:50:00",
-            "end_ts": "2020-09-01 02:55:00",
-            "alert_steps": 2
-          }
-        ],
-        "F3_Jun05": {
-          "detected": true,
-          "alert_timestamp": "2020-06-03 10:40:00",
-          "episode_end_timestamp": "2020-06-03 13:00:00",
-          "episode_alert_steps": 29,
-          "lead_before_start_hours": 47.33,
-          "lead_before_end_hours": 99.83,
-          "top3_features": [
-            {
-              "feature": "DV_pressure_roll30m",
-              "share_pct": 77.42
-            },
-            {
-              "feature": "DV_pressure_roll120m",
-              "share_pct": 7.67
-            },
-            {
-              "feature": "TP2_roll30m",
-              "share_pct": 6.99
-            }
-          ]
-        },
-        "F3_gain_vs_static_hours": 81.41,
-        "F4_Jul15": {
-          "detected": true,
-          "alert_timestamp": "2020-07-13 15:05:00",
-          "episode_end_timestamp": "2020-07-13 15:35:00",
-          "episode_alert_steps": 7,
-          "lead_before_start_hours": 47.42,
-          "lead_before_end_hours": 51.92,
-          "top3_features": [
-            {
-              "feature": "TP3_roll120m",
-              "share_pct": 38.81
-            },
-            {
-              "feature": "TP3_roll30m",
-              "share_pct": 24.15
-            },
-            {
-              "feature": "DV_eletric_roll120m",
-              "share_pct": 19.81
-            }
-          ]
-        },
-        "F4_gain_vs_static_hours": 50.09,
-        "F4_ramp_monotonicity_spearman": 0.9609
-      },
-      "hc_a_jun12_jun26": {
-        "rows": 3741,
-        "start": "2020-06-12 00:55:00",
-        "end": "2020-06-25 23:55:00",
-        "min_health": 0.0,
-        "median_health": 97.89,
-        "alert_steps": 794,
-        "episodes_count": 6,
-        "false_alarms_per_week": 3.009
-      },
-      "hc_b_aug05_aug19": {
-        "rows": 3593,
-        "start": "2020-08-05 08:20:00",
-        "end": "2020-08-18 23:55:00",
-        "min_health": 0.0,
-        "median_health": 98.58,
-        "alert_steps": 61,
-        "episodes_count": 6,
-        "false_alarms_per_week": 3.077
-      },
-      "val_F1_Apr18": {
-        "detected": true,
-        "alert_timestamp": "2020-04-17 05:00:00",
-        "episode_end_timestamp": "2020-04-17 05:40:00",
-        "episode_alert_steps": 9,
-        "lead_before_start_hours": 19.0,
-        "lead_before_end_hours": 42.98,
-        "top3_features": [
-          {
-            "feature": "DV_eletric_roll120m",
-            "share_pct": 22.45
-          },
-          {
-            "feature": "TP3_roll120m",
-            "share_pct": 17.35
-          },
-          {
-            "feature": "Oil_temperature_roll30m",
-            "share_pct": 12.63
-          }
-        ]
-      },
-      "val_F2_May29": {
-        "detected": true,
-        "alert_timestamp": "2020-05-29 04:50:00",
-        "episode_end_timestamp": "2020-05-29 05:00:00",
-        "episode_alert_steps": 3,
-        "lead_before_start_hours": 18.67,
-        "lead_before_end_hours": 25.17,
-        "top3_features": [
-          {
-            "feature": "TP2_roll120m",
-            "share_pct": 45.32
-          },
-          {
-            "feature": "DV_eletric_roll120m",
-            "share_pct": 28.31
-          },
-          {
-            "feature": "Motor_current_roll120m",
-            "share_pct": 17.48
-          }
-        ]
-      }
-    },
-    "mlp_ae": {
-      "label": "MLP Autoencoder (ONNX)",
-      "artifact_file": "mlp_autoencoder.onnx",
-      "artifact_kb": 7.71,
-      "cpu_score_unseen_ms": 14.06,
-      "calibrator": {
-        "p50": 0.044908,
-        "scale": 0.047472,
-        "z_alert": 91.638248,
-        "k": 0.004701,
-        "ema_span_steps": 6,
-        "ema_span_minutes": 30,
-        "alert_threshold": 65.0,
-        "persistence_steps": 6,
-        "persistence_minutes": 30,
-        "cooldown_hours": 6.0,
-        "val_healthy_p998_z_smooth": 76.3652,
-        "val_healthy_max_z_smooth": 76.3652,
-        "static_alarm_baseline": {
-          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
-          "sensor": "TP3",
-          "operator": "<",
-          "static_tp3_threshold_bar": 8.0,
-          "train_healthy_tp3_p01_bar": 8.1797,
-          "persistence_steps": 6,
-          "persistence_minutes": 30
-        }
-      },
-      "unseen_full": {
-        "rows": 22134,
-        "min_health": 0.0,
-        "median_health": 99.49,
-        "total_alert_steps": 2000,
-        "total_alert_minutes": 10000,
-        "episodes_count": 43,
-        "non_failure_episodes_count": 36,
-        "non_failure_fa_per_week": 2.735,
-        "non_failure_episodes": [
-          {
-            "start_idx": 180,
-            "end_idx": 201,
-            "start_ts": "2020-06-01 15:30:00",
-            "end_ts": "2020-06-01 17:15:00",
-            "alert_steps": 22
-          },
-          {
-            "start_idx": 414,
-            "end_idx": 431,
-            "start_ts": "2020-06-02 19:40:00",
-            "end_ts": "2020-06-02 22:00:00",
-            "alert_steps": 18
-          },
-          {
-            "start_idx": 2089,
-            "end_idx": 2095,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 01:55:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4220,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:35:00",
-            "alert_steps": 21
-          },
-          {
-            "start_idx": 5018,
-            "end_idx": 5024,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 5256,
-            "end_idx": 5261,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:30:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 5408,
-            "end_idx": 6159,
-            "start_ts": "2020-06-22 15:50:00",
-            "end_ts": "2020-06-25 06:25:00",
-            "alert_steps": 752
-          },
-          {
-            "start_idx": 6769,
-            "end_idx": 6781,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:30:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 8874,
-            "end_idx": 8883,
-            "start_ts": "2020-07-06 15:50:00",
-            "end_ts": "2020-07-06 16:35:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 9064,
-            "end_idx": 9075,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:30:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 9113,
+            "start_idx": 9146,
             "end_idx": 9169,
-            "start_ts": "2020-07-08 15:45:00",
+            "start_ts": "2020-07-08 18:30:00",
             "end_ts": "2020-07-08 20:25:00",
-            "alert_steps": 32
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9469,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:10:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9724,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 06:55:00",
             "alert_steps": 24
-          },
-          {
-            "start_idx": 9881,
-            "end_idx": 9893,
-            "start_ts": "2020-07-12 04:50:00",
-            "end_ts": "2020-07-12 05:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 11023,
-            "end_idx": 11052,
-            "start_ts": "2020-07-17 04:50:00",
-            "end_ts": "2020-07-17 07:15:00",
-            "alert_steps": 30
-          },
-          {
-            "start_idx": 12493,
-            "end_idx": 12577,
-            "start_ts": "2020-07-22 07:25:00",
-            "end_ts": "2020-07-22 14:25:00",
-            "alert_steps": 85
-          },
-          {
-            "start_idx": 12938,
-            "end_idx": 12945,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 02:00:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 13169,
-            "end_idx": 13171,
-            "start_ts": "2020-07-25 03:10:00",
-            "end_ts": "2020-07-25 03:20:00",
-            "alert_steps": 3
-          },
-          {
-            "start_idx": 13371,
-            "end_idx": 13377,
-            "start_ts": "2020-07-26 04:50:00",
-            "end_ts": "2020-07-26 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 13586,
-            "end_idx": 13598,
-            "start_ts": "2020-07-27 03:50:00",
-            "end_ts": "2020-07-27 04:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14098,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:05:00",
-            "alert_steps": 16
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14592,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:20:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15355,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:15:00",
-            "alert_steps": 24
-          },
-          {
-            "start_idx": 15558,
-            "end_idx": 15576,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:15:00",
-            "alert_steps": 19
-          },
-          {
-            "start_idx": 16606,
-            "end_idx": 16606,
-            "start_ts": "2020-08-09 05:00:00",
-            "end_ts": "2020-08-09 05:00:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 17365,
-            "end_idx": 17376,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:50:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 18173,
-            "end_idx": 18186,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 02:00:00",
-            "alert_steps": 14
-          },
-          {
-            "start_idx": 18402,
-            "end_idx": 18410,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 03:55:00",
-            "alert_steps": 9
-          },
-          {
-            "start_idx": 18608,
-            "end_idx": 18618,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:50:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 19390,
-            "end_idx": 19391,
-            "start_ts": "2020-08-19 23:50:00",
-            "end_ts": "2020-08-19 23:55:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19406,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:40:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 19590,
-            "end_idx": 19590,
-            "start_ts": "2020-08-21 04:00:00",
-            "end_ts": "2020-08-21 04:00:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20065,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 19:45:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 20630,
-            "end_idx": 20631,
-            "start_ts": "2020-08-26 02:25:00",
-            "end_ts": "2020-08-26 02:30:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 22120,
-            "end_idx": 22120,
-            "start_ts": "2020-09-01 02:50:00",
-            "end_ts": "2020-09-01 02:50:00",
-            "alert_steps": 1
-          }
-        ],
-        "episodes": [
-          {
-            "start_idx": 180,
-            "end_idx": 201,
-            "start_ts": "2020-06-01 15:30:00",
-            "end_ts": "2020-06-01 17:15:00",
-            "alert_steps": 22
-          },
-          {
-            "start_idx": 414,
-            "end_idx": 431,
-            "start_ts": "2020-06-02 19:40:00",
-            "end_ts": "2020-06-02 22:00:00",
-            "alert_steps": 18
-          },
-          {
-            "start_idx": 584,
-            "end_idx": 610,
-            "start_ts": "2020-06-03 10:45:00",
-            "end_ts": "2020-06-03 12:55:00",
-            "alert_steps": 27
-          },
-          {
-            "start_idx": 1133,
-            "end_idx": 1701,
-            "start_ts": "2020-06-05 10:25:00",
-            "end_ts": "2020-06-07 14:15:00",
-            "alert_steps": 569
-          },
-          {
-            "start_idx": 1702,
-            "end_idx": 1740,
-            "start_ts": "2020-06-08 11:45:00",
-            "end_ts": "2020-06-08 15:25:00",
-            "alert_steps": 39
-          },
-          {
-            "start_idx": 2089,
-            "end_idx": 2095,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 01:55:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4220,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:35:00",
-            "alert_steps": 21
-          },
-          {
-            "start_idx": 5018,
-            "end_idx": 5024,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 5256,
-            "end_idx": 5261,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:30:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 5408,
-            "end_idx": 6159,
-            "start_ts": "2020-06-22 15:50:00",
-            "end_ts": "2020-06-25 06:25:00",
-            "alert_steps": 752
-          },
-          {
-            "start_idx": 6769,
-            "end_idx": 6781,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:30:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 8874,
-            "end_idx": 8883,
-            "start_ts": "2020-07-06 15:50:00",
-            "end_ts": "2020-07-06 16:35:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 9064,
-            "end_idx": 9075,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:30:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 9113,
-            "end_idx": 9169,
-            "start_ts": "2020-07-08 15:45:00",
-            "end_ts": "2020-07-08 20:25:00",
-            "alert_steps": 32
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9469,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:10:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9724,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 06:55:00",
-            "alert_steps": 24
-          },
-          {
-            "start_idx": 9881,
-            "end_idx": 9893,
-            "start_ts": "2020-07-12 04:50:00",
-            "end_ts": "2020-07-12 05:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 10205,
-            "end_idx": 10211,
-            "start_ts": "2020-07-13 15:05:00",
-            "end_ts": "2020-07-13 15:35:00",
-            "alert_steps": 7
           },
           {
             "start_idx": 10343,
@@ -1977,304 +304,178 @@
             "alert_steps": 25
           },
           {
-            "start_idx": 10405,
-            "end_idx": 10406,
-            "start_ts": "2020-07-14 21:50:00",
-            "end_ts": "2020-07-14 21:55:00",
-            "alert_steps": 2
+            "start_idx": 10605,
+            "end_idx": 10674,
+            "start_ts": "2020-07-15 14:30:00",
+            "end_ts": "2020-07-15 20:15:00",
+            "alert_steps": 70
           },
           {
-            "start_idx": 10606,
-            "end_idx": 10677,
-            "start_ts": "2020-07-15 14:35:00",
-            "end_ts": "2020-07-15 20:30:00",
-            "alert_steps": 72
+            "start_idx": 11024,
+            "end_idx": 11048,
+            "start_ts": "2020-07-17 04:55:00",
+            "end_ts": "2020-07-17 06:55:00",
+            "alert_steps": 25
           },
           {
-            "start_idx": 11023,
-            "end_idx": 11052,
-            "start_ts": "2020-07-17 04:50:00",
-            "end_ts": "2020-07-17 07:15:00",
-            "alert_steps": 30
+            "start_idx": 12492,
+            "end_idx": 12580,
+            "start_ts": "2020-07-22 07:20:00",
+            "end_ts": "2020-07-22 14:40:00",
+            "alert_steps": 89
           },
           {
-            "start_idx": 12493,
-            "end_idx": 12577,
-            "start_ts": "2020-07-22 07:25:00",
-            "end_ts": "2020-07-22 14:25:00",
-            "alert_steps": 85
+            "start_idx": 14572,
+            "end_idx": 14597,
+            "start_ts": "2020-07-31 01:55:00",
+            "end_ts": "2020-07-31 07:45:00",
+            "alert_steps": 26
           },
           {
-            "start_idx": 12938,
-            "end_idx": 12945,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 02:00:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 13169,
-            "end_idx": 13171,
-            "start_ts": "2020-07-25 03:10:00",
-            "end_ts": "2020-07-25 03:20:00",
-            "alert_steps": 3
-          },
-          {
-            "start_idx": 13371,
-            "end_idx": 13377,
-            "start_ts": "2020-07-26 04:50:00",
-            "end_ts": "2020-07-26 05:20:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 13586,
-            "end_idx": 13598,
-            "start_ts": "2020-07-27 03:50:00",
-            "end_ts": "2020-07-27 04:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14098,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:05:00",
-            "alert_steps": 16
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14592,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:20:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15355,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:15:00",
-            "alert_steps": 24
-          },
-          {
-            "start_idx": 15558,
-            "end_idx": 15576,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:15:00",
-            "alert_steps": 19
-          },
-          {
-            "start_idx": 16606,
-            "end_idx": 16606,
-            "start_ts": "2020-08-09 05:00:00",
-            "end_ts": "2020-08-09 05:00:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 17365,
-            "end_idx": 17376,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:50:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 18173,
-            "end_idx": 18186,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 02:00:00",
-            "alert_steps": 14
-          },
-          {
-            "start_idx": 18402,
-            "end_idx": 18410,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 03:55:00",
-            "alert_steps": 9
-          },
-          {
-            "start_idx": 18608,
-            "end_idx": 18618,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:50:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 19390,
-            "end_idx": 19391,
-            "start_ts": "2020-08-19 23:50:00",
-            "end_ts": "2020-08-19 23:55:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19406,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:40:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 19590,
-            "end_idx": 19590,
-            "start_ts": "2020-08-21 04:00:00",
-            "end_ts": "2020-08-21 04:00:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20065,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 19:45:00",
-            "alert_steps": 7
-          },
-          {
-            "start_idx": 20630,
-            "end_idx": 20631,
-            "start_ts": "2020-08-26 02:25:00",
-            "end_ts": "2020-08-26 02:30:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 22120,
-            "end_idx": 22120,
-            "start_ts": "2020-09-01 02:50:00",
-            "end_ts": "2020-09-01 02:50:00",
-            "alert_steps": 1
+            "start_idx": 15344,
+            "end_idx": 15366,
+            "start_ts": "2020-08-03 10:25:00",
+            "end_ts": "2020-08-03 16:10:00",
+            "alert_steps": 23
           }
         ],
         "F3_Jun05": {
           "detected": true,
-          "alert_timestamp": "2020-06-03 10:45:00",
-          "episode_end_timestamp": "2020-06-03 12:55:00",
-          "episode_alert_steps": 27,
-          "lead_before_start_hours": 47.25,
-          "lead_before_end_hours": 99.75,
+          "alert_timestamp": "2020-06-03 10:40:00",
+          "episode_end_timestamp": "2020-06-03 13:10:00",
+          "episode_alert_steps": 31,
+          "lead_before_start_hours": 47.33,
+          "lead_before_end_hours": 99.83,
           "top3_features": [
             {
               "feature": "DV_pressure_roll30m",
-              "share_pct": 82.18
+              "share_pct": 83.29
             },
             {
               "feature": "DV_pressure_roll120m",
-              "share_pct": 7.7
+              "share_pct": 7.54
             },
             {
-              "feature": "Oil_temperature_roll30m",
-              "share_pct": 3.76
+              "feature": "TP2_roll30m",
+              "share_pct": 1.98
             }
           ]
         },
-        "F3_gain_vs_static_hours": 81.33,
+        "F3_gain_vs_static_hours": 81.41,
         "F4_Jul15": {
           "detected": true,
-          "alert_timestamp": "2020-07-13 15:05:00",
-          "episode_end_timestamp": "2020-07-13 15:35:00",
-          "episode_alert_steps": 7,
-          "lead_before_start_hours": 47.42,
-          "lead_before_end_hours": 51.92,
+          "alert_timestamp": "2020-07-14 02:35:00",
+          "episode_end_timestamp": "2020-07-14 04:35:00",
+          "episode_alert_steps": 25,
+          "lead_before_start_hours": 35.92,
+          "lead_before_end_hours": 40.42,
           "top3_features": [
             {
-              "feature": "TP3_roll120m",
-              "share_pct": 29.0
+              "feature": "DV_eletric_roll30m",
+              "share_pct": 46.61
+            },
+            {
+              "feature": "TP2_roll30m",
+              "share_pct": 39.53
             },
             {
               "feature": "DV_eletric_roll120m",
-              "share_pct": 21.66
-            },
-            {
-              "feature": "DV_pressure_roll30m",
-              "share_pct": 12.19
+              "share_pct": 7.53
             }
           ]
         },
-        "F4_gain_vs_static_hours": 50.09,
-        "F4_ramp_monotonicity_spearman": 0.87
+        "F4_gain_vs_static_hours": 38.59,
+        "F4_ramp_monotonicity_spearman": 0.9647
       },
       "hc_a_jun12_jun26": {
         "rows": 3741,
         "start": "2020-06-12 00:55:00",
         "end": "2020-06-25 23:55:00",
-        "min_health": 0.0,
-        "median_health": 99.49,
-        "alert_steps": 787,
-        "episodes_count": 5,
-        "false_alarms_per_week": 2.507
+        "min_health": 11.82,
+        "median_health": 99.72,
+        "alert_steps": 747,
+        "episodes_count": 1,
+        "false_alarms_per_week": 0.501
       },
       "hc_b_aug05_aug19": {
         "rows": 3593,
         "start": "2020-08-05 08:20:00",
         "end": "2020-08-18 23:55:00",
-        "min_health": 0.0,
-        "median_health": 99.66,
-        "alert_steps": 66,
-        "episodes_count": 6,
-        "false_alarms_per_week": 3.077
+        "min_health": 68.51,
+        "median_health": 99.88,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
       },
       "val_F1_Apr18": {
         "detected": true,
-        "alert_timestamp": "2020-04-17 05:00:00",
-        "episode_end_timestamp": "2020-04-17 05:40:00",
-        "episode_alert_steps": 9,
-        "lead_before_start_hours": 19.0,
-        "lead_before_end_hours": 42.98,
+        "alert_timestamp": "2020-04-18 00:50:00",
+        "episode_end_timestamp": "2020-04-19 04:20:00",
+        "episode_alert_steps": 327,
+        "lead_before_start_hours": -0.83,
+        "lead_before_end_hours": 23.15,
         "top3_features": [
           {
-            "feature": "DV_eletric_roll120m",
-            "share_pct": 27.02
+            "feature": "DV_pressure_roll30m",
+            "share_pct": 83.54
           },
           {
-            "feature": "TP3_roll120m",
-            "share_pct": 25.95
+            "feature": "DV_pressure_roll120m",
+            "share_pct": 7.22
           },
           {
-            "feature": "TP2_roll120m",
-            "share_pct": 14.88
+            "feature": "TP2_roll30m",
+            "share_pct": 2.59
           }
         ]
       },
       "val_F2_May29": {
         "detected": true,
-        "alert_timestamp": "2020-05-29 23:50:00",
-        "episode_end_timestamp": "2020-05-30 07:45:00",
-        "episode_alert_steps": 96,
-        "lead_before_start_hours": -0.33,
-        "lead_before_end_hours": 6.17,
+        "alert_timestamp": "2020-05-29 23:45:00",
+        "episode_end_timestamp": "2020-05-30 08:10:00",
+        "episode_alert_steps": 100,
+        "lead_before_start_hours": -0.25,
+        "lead_before_end_hours": 6.25,
         "top3_features": [
           {
             "feature": "DV_pressure_roll30m",
-            "share_pct": 81.84
+            "share_pct": 82.01
           },
           {
             "feature": "DV_pressure_roll120m",
-            "share_pct": 9.12
+            "share_pct": 8.65
           },
           {
-            "feature": "Oil_temperature_roll30m",
-            "share_pct": 4.02
+            "feature": "TP2_roll30m",
+            "share_pct": 2.75
           }
         ]
       }
     },
-    "cnn1d_ae": {
-      "label": "Causal 1D-CNN Autoencoder (ONNX)",
-      "artifact_file": "cnn1d_autoencoder.onnx",
-      "artifact_kb": 10.51,
-      "cpu_score_unseen_ms": 277.42,
+    "mahalanobis": {
+      "label": "Ledoit-Wolf Mahalanobis ZCA (JSON)",
+      "artifact_file": "mahalanobis_model.json",
+      "artifact_kb": 2.26,
+      "cpu_score_unseen_ms": 10.57,
       "calibrator": {
-        "p50": 0.02043,
-        "scale": 0.015151,
-        "z_alert": 289.609909,
-        "k": 0.001487,
+        "p50": 2.572488,
+        "scale": 2.798066,
+        "z_alert": 47.495052,
+        "k": 0.00907,
         "ema_span_steps": 6,
         "ema_span_minutes": 30,
         "alert_threshold": 65.0,
         "persistence_steps": 6,
         "persistence_minutes": 30,
         "cooldown_hours": 6.0,
-        "val_healthy_p998_z_smooth": 241.3416,
-        "val_healthy_max_z_smooth": 241.3416,
+        "val_healthy_p998_z_smooth": 37.996,
+        "val_healthy_max_z_smooth": 78.6841,
         "static_alarm_baseline": {
           "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
           "sensor": "TP3",
           "operator": "<",
           "static_tp3_threshold_bar": 8.0,
-          "train_healthy_tp3_p01_bar": 8.1797,
+          "train_healthy_tp3_p01_bar": 8.1831,
           "persistence_steps": 6,
           "persistence_minutes": 30
         }
@@ -2282,650 +483,874 @@
       "unseen_full": {
         "rows": 22134,
         "min_health": 0.0,
-        "median_health": 99.88,
-        "total_alert_steps": 2063,
-        "total_alert_minutes": 10315,
-        "episodes_count": 41,
-        "non_failure_episodes_count": 34,
-        "non_failure_fa_per_week": 2.583,
+        "median_health": 98.61,
+        "total_alert_steps": 1714,
+        "total_alert_minutes": 8570,
+        "episodes_count": 13,
+        "non_failure_episodes_count": 8,
+        "non_failure_fa_per_week": 0.608,
         "non_failure_episodes": [
           {
-            "start_idx": 5,
-            "end_idx": 6,
-            "start_ts": "2020-06-01 00:55:00",
-            "end_ts": "2020-06-01 01:00:00",
-            "alert_steps": 2
+            "start_idx": 179,
+            "end_idx": 202,
+            "start_ts": "2020-06-01 15:25:00",
+            "end_ts": "2020-06-01 17:20:00",
+            "alert_steps": 24
           },
           {
-            "start_idx": 184,
-            "end_idx": 206,
-            "start_ts": "2020-06-01 15:50:00",
-            "end_ts": "2020-06-01 17:40:00",
-            "alert_steps": 23
-          },
-          {
-            "start_idx": 416,
-            "end_idx": 436,
-            "start_ts": "2020-06-02 19:50:00",
-            "end_ts": "2020-06-02 22:25:00",
-            "alert_steps": 21
-          },
-          {
-            "start_idx": 2089,
-            "end_idx": 2098,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 02:10:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4219,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:30:00",
+            "start_idx": 415,
+            "end_idx": 434,
+            "start_ts": "2020-06-02 19:45:00",
+            "end_ts": "2020-06-02 22:15:00",
             "alert_steps": 20
           },
           {
-            "start_idx": 5018,
-            "end_idx": 5027,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:35:00",
-            "alert_steps": 10
+            "start_idx": 5409,
+            "end_idx": 6161,
+            "start_ts": "2020-06-22 15:55:00",
+            "end_ts": "2020-06-25 06:35:00",
+            "alert_steps": 753
           },
           {
-            "start_idx": 5256,
-            "end_idx": 5265,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:50:00",
-            "alert_steps": 10
+            "start_idx": 9146,
+            "end_idx": 9171,
+            "start_ts": "2020-07-08 18:30:00",
+            "end_ts": "2020-07-08 20:35:00",
+            "alert_steps": 26
           },
           {
-            "start_idx": 5414,
-            "end_idx": 6164,
-            "start_ts": "2020-06-22 16:20:00",
-            "end_ts": "2020-06-25 06:50:00",
-            "alert_steps": 751
+            "start_idx": 11025,
+            "end_idx": 11048,
+            "start_ts": "2020-07-17 05:00:00",
+            "end_ts": "2020-07-17 06:55:00",
+            "alert_steps": 24
           },
           {
-            "start_idx": 6769,
-            "end_idx": 6783,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:40:00",
-            "alert_steps": 15
+            "start_idx": 12494,
+            "end_idx": 12575,
+            "start_ts": "2020-07-22 07:30:00",
+            "end_ts": "2020-07-22 14:15:00",
+            "alert_steps": 82
           },
           {
-            "start_idx": 8874,
-            "end_idx": 8886,
-            "start_ts": "2020-07-06 15:50:00",
-            "end_ts": "2020-07-06 16:50:00",
-            "alert_steps": 13
+            "start_idx": 14572,
+            "end_idx": 14594,
+            "start_ts": "2020-07-31 01:55:00",
+            "end_ts": "2020-07-31 07:30:00",
+            "alert_steps": 23
           },
           {
-            "start_idx": 9064,
-            "end_idx": 9076,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:35:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 9113,
-            "end_idx": 9172,
-            "start_ts": "2020-07-08 15:45:00",
-            "end_ts": "2020-07-08 20:40:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9470,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:15:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9725,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 07:00:00",
-            "alert_steps": 25
-          },
-          {
-            "start_idx": 9882,
-            "end_idx": 9895,
-            "start_ts": "2020-07-12 04:55:00",
-            "end_ts": "2020-07-12 06:00:00",
-            "alert_steps": 14
-          },
-          {
-            "start_idx": 11024,
-            "end_idx": 11056,
-            "start_ts": "2020-07-17 04:55:00",
-            "end_ts": "2020-07-17 07:35:00",
-            "alert_steps": 33
-          },
-          {
-            "start_idx": 12497,
-            "end_idx": 12583,
-            "start_ts": "2020-07-22 07:45:00",
-            "end_ts": "2020-07-22 14:55:00",
-            "alert_steps": 87
-          },
-          {
-            "start_idx": 12938,
-            "end_idx": 12948,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 02:15:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 13171,
-            "end_idx": 13176,
-            "start_ts": "2020-07-25 03:20:00",
-            "end_ts": "2020-07-25 03:45:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 13374,
-            "end_idx": 13381,
-            "start_ts": "2020-07-26 05:05:00",
-            "end_ts": "2020-07-26 05:40:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 13588,
-            "end_idx": 13600,
-            "start_ts": "2020-07-27 04:00:00",
-            "end_ts": "2020-07-27 05:00:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14101,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:20:00",
-            "alert_steps": 22
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14593,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:25:00",
-            "alert_steps": 37
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15360,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:40:00",
-            "alert_steps": 29
-          },
-          {
-            "start_idx": 15558,
-            "end_idx": 15574,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:05:00",
-            "alert_steps": 17
-          },
-          {
-            "start_idx": 17365,
-            "end_idx": 17377,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:55:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 18173,
-            "end_idx": 18187,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 02:05:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 18402,
-            "end_idx": 18412,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 04:05:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 18608,
-            "end_idx": 18619,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:55:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19408,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:50:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 19595,
-            "end_idx": 19596,
-            "start_ts": "2020-08-21 04:25:00",
-            "end_ts": "2020-08-21 04:30:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20069,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 20:05:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 20635,
-            "end_idx": 20636,
-            "start_ts": "2020-08-26 02:50:00",
-            "end_ts": "2020-08-26 02:55:00",
-            "alert_steps": 2
+            "start_idx": 15345,
+            "end_idx": 15362,
+            "start_ts": "2020-08-03 13:35:00",
+            "end_ts": "2020-08-03 15:50:00",
+            "alert_steps": 18
           }
         ],
         "episodes": [
           {
-            "start_idx": 5,
-            "end_idx": 6,
-            "start_ts": "2020-06-01 00:55:00",
-            "end_ts": "2020-06-01 01:00:00",
-            "alert_steps": 2
+            "start_idx": 179,
+            "end_idx": 202,
+            "start_ts": "2020-06-01 15:25:00",
+            "end_ts": "2020-06-01 17:20:00",
+            "alert_steps": 24
           },
           {
-            "start_idx": 184,
-            "end_idx": 206,
-            "start_ts": "2020-06-01 15:50:00",
-            "end_ts": "2020-06-01 17:40:00",
-            "alert_steps": 23
-          },
-          {
-            "start_idx": 416,
-            "end_idx": 436,
-            "start_ts": "2020-06-02 19:50:00",
-            "end_ts": "2020-06-02 22:25:00",
-            "alert_steps": 21
-          },
-          {
-            "start_idx": 586,
-            "end_idx": 615,
-            "start_ts": "2020-06-03 10:55:00",
-            "end_ts": "2020-06-03 13:20:00",
-            "alert_steps": 30
-          },
-          {
-            "start_idx": 1135,
-            "end_idx": 1701,
-            "start_ts": "2020-06-05 10:35:00",
-            "end_ts": "2020-06-07 14:15:00",
-            "alert_steps": 567
-          },
-          {
-            "start_idx": 1702,
-            "end_idx": 1746,
-            "start_ts": "2020-06-08 11:45:00",
-            "end_ts": "2020-06-08 15:55:00",
-            "alert_steps": 45
-          },
-          {
-            "start_idx": 2089,
-            "end_idx": 2098,
-            "start_ts": "2020-06-10 01:25:00",
-            "end_ts": "2020-06-10 02:10:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 4199,
-            "end_idx": 4199,
-            "start_ts": "2020-06-17 21:40:00",
-            "end_ts": "2020-06-17 21:40:00",
-            "alert_steps": 1
-          },
-          {
-            "start_idx": 4200,
-            "end_idx": 4219,
-            "start_ts": "2020-06-18 04:55:00",
-            "end_ts": "2020-06-18 06:30:00",
+            "start_idx": 415,
+            "end_idx": 434,
+            "start_ts": "2020-06-02 19:45:00",
+            "end_ts": "2020-06-02 22:15:00",
             "alert_steps": 20
           },
           {
-            "start_idx": 5018,
-            "end_idx": 5027,
-            "start_ts": "2020-06-21 04:50:00",
-            "end_ts": "2020-06-21 05:35:00",
-            "alert_steps": 10
+            "start_idx": 583,
+            "end_idx": 610,
+            "start_ts": "2020-06-03 10:40:00",
+            "end_ts": "2020-06-03 12:55:00",
+            "alert_steps": 28
           },
           {
-            "start_idx": 5256,
-            "end_idx": 5265,
-            "start_ts": "2020-06-22 03:05:00",
-            "end_ts": "2020-06-22 03:50:00",
-            "alert_steps": 10
+            "start_idx": 1132,
+            "end_idx": 1701,
+            "start_ts": "2020-06-05 10:20:00",
+            "end_ts": "2020-06-07 14:15:00",
+            "alert_steps": 570
           },
           {
-            "start_idx": 5414,
-            "end_idx": 6164,
-            "start_ts": "2020-06-22 16:20:00",
-            "end_ts": "2020-06-25 06:50:00",
-            "alert_steps": 751
+            "start_idx": 1702,
+            "end_idx": 1743,
+            "start_ts": "2020-06-08 11:45:00",
+            "end_ts": "2020-06-08 15:40:00",
+            "alert_steps": 42
           },
           {
-            "start_idx": 6769,
-            "end_idx": 6783,
-            "start_ts": "2020-06-28 23:30:00",
-            "end_ts": "2020-06-29 00:40:00",
-            "alert_steps": 15
+            "start_idx": 5409,
+            "end_idx": 6161,
+            "start_ts": "2020-06-22 15:55:00",
+            "end_ts": "2020-06-25 06:35:00",
+            "alert_steps": 753
           },
           {
-            "start_idx": 8874,
-            "end_idx": 8886,
-            "start_ts": "2020-07-06 15:50:00",
-            "end_ts": "2020-07-06 16:50:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 9064,
-            "end_idx": 9076,
-            "start_ts": "2020-07-07 11:35:00",
-            "end_ts": "2020-07-07 12:35:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 9113,
-            "end_idx": 9172,
-            "start_ts": "2020-07-08 15:45:00",
-            "end_ts": "2020-07-08 20:40:00",
-            "alert_steps": 36
-          },
-          {
-            "start_idx": 9458,
-            "end_idx": 9470,
-            "start_ts": "2020-07-09 23:40:00",
-            "end_ts": "2020-07-10 01:15:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 9701,
-            "end_idx": 9725,
-            "start_ts": "2020-07-11 00:05:00",
-            "end_ts": "2020-07-11 07:00:00",
-            "alert_steps": 25
-          },
-          {
-            "start_idx": 9882,
-            "end_idx": 9895,
-            "start_ts": "2020-07-12 04:55:00",
-            "end_ts": "2020-07-12 06:00:00",
-            "alert_steps": 14
-          },
-          {
-            "start_idx": 10206,
-            "end_idx": 10214,
-            "start_ts": "2020-07-13 15:10:00",
-            "end_ts": "2020-07-13 15:50:00",
-            "alert_steps": 9
-          },
-          {
-            "start_idx": 10346,
-            "end_idx": 10371,
-            "start_ts": "2020-07-14 02:50:00",
-            "end_ts": "2020-07-14 04:55:00",
+            "start_idx": 9146,
+            "end_idx": 9171,
+            "start_ts": "2020-07-08 18:30:00",
+            "end_ts": "2020-07-08 20:35:00",
             "alert_steps": 26
           },
           {
-            "start_idx": 10410,
-            "end_idx": 10411,
-            "start_ts": "2020-07-14 22:15:00",
-            "end_ts": "2020-07-14 22:20:00",
-            "alert_steps": 2
+            "start_idx": 10344,
+            "end_idx": 10363,
+            "start_ts": "2020-07-14 02:40:00",
+            "end_ts": "2020-07-14 04:15:00",
+            "alert_steps": 20
           },
           {
-            "start_idx": 10611,
-            "end_idx": 10678,
-            "start_ts": "2020-07-15 15:00:00",
-            "end_ts": "2020-07-15 20:35:00",
-            "alert_steps": 68
+            "start_idx": 10591,
+            "end_idx": 10674,
+            "start_ts": "2020-07-15 13:20:00",
+            "end_ts": "2020-07-15 20:15:00",
+            "alert_steps": 84
           },
           {
-            "start_idx": 11024,
-            "end_idx": 11056,
-            "start_ts": "2020-07-17 04:55:00",
-            "end_ts": "2020-07-17 07:35:00",
-            "alert_steps": 33
+            "start_idx": 11025,
+            "end_idx": 11048,
+            "start_ts": "2020-07-17 05:00:00",
+            "end_ts": "2020-07-17 06:55:00",
+            "alert_steps": 24
           },
           {
-            "start_idx": 12497,
-            "end_idx": 12583,
-            "start_ts": "2020-07-22 07:45:00",
-            "end_ts": "2020-07-22 14:55:00",
-            "alert_steps": 87
+            "start_idx": 12494,
+            "end_idx": 12575,
+            "start_ts": "2020-07-22 07:30:00",
+            "end_ts": "2020-07-22 14:15:00",
+            "alert_steps": 82
           },
           {
-            "start_idx": 12938,
-            "end_idx": 12948,
-            "start_ts": "2020-07-24 01:25:00",
-            "end_ts": "2020-07-24 02:15:00",
-            "alert_steps": 11
+            "start_idx": 14572,
+            "end_idx": 14594,
+            "start_ts": "2020-07-31 01:55:00",
+            "end_ts": "2020-07-31 07:30:00",
+            "alert_steps": 23
           },
           {
-            "start_idx": 13171,
-            "end_idx": 13176,
-            "start_ts": "2020-07-25 03:20:00",
-            "end_ts": "2020-07-25 03:45:00",
-            "alert_steps": 6
-          },
-          {
-            "start_idx": 13374,
-            "end_idx": 13381,
-            "start_ts": "2020-07-26 05:05:00",
-            "end_ts": "2020-07-26 05:40:00",
-            "alert_steps": 8
-          },
-          {
-            "start_idx": 13588,
-            "end_idx": 13600,
-            "start_ts": "2020-07-27 04:00:00",
-            "end_ts": "2020-07-27 05:00:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 14046,
-            "end_idx": 14101,
-            "start_ts": "2020-07-28 23:20:00",
-            "end_ts": "2020-07-29 06:20:00",
-            "alert_steps": 22
-          },
-          {
-            "start_idx": 14557,
-            "end_idx": 14593,
-            "start_ts": "2020-07-31 00:40:00",
-            "end_ts": "2020-07-31 07:25:00",
-            "alert_steps": 37
-          },
-          {
-            "start_idx": 15332,
-            "end_idx": 15360,
-            "start_ts": "2020-08-03 09:25:00",
-            "end_ts": "2020-08-03 15:40:00",
-            "alert_steps": 29
-          },
-          {
-            "start_idx": 15558,
-            "end_idx": 15574,
-            "start_ts": "2020-08-05 08:45:00",
-            "end_ts": "2020-08-05 10:05:00",
-            "alert_steps": 17
-          },
-          {
-            "start_idx": 17365,
-            "end_idx": 17377,
-            "start_ts": "2020-08-12 00:55:00",
-            "end_ts": "2020-08-12 01:55:00",
-            "alert_steps": 13
-          },
-          {
-            "start_idx": 18173,
-            "end_idx": 18187,
-            "start_ts": "2020-08-15 00:45:00",
-            "end_ts": "2020-08-15 02:05:00",
-            "alert_steps": 15
-          },
-          {
-            "start_idx": 18402,
-            "end_idx": 18412,
-            "start_ts": "2020-08-16 03:15:00",
-            "end_ts": "2020-08-16 04:05:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 18608,
-            "end_idx": 18619,
-            "start_ts": "2020-08-17 02:00:00",
-            "end_ts": "2020-08-17 02:55:00",
-            "alert_steps": 12
-          },
-          {
-            "start_idx": 19399,
-            "end_idx": 19408,
-            "start_ts": "2020-08-20 06:05:00",
-            "end_ts": "2020-08-20 06:50:00",
-            "alert_steps": 10
-          },
-          {
-            "start_idx": 19595,
-            "end_idx": 19596,
-            "start_ts": "2020-08-21 04:25:00",
-            "end_ts": "2020-08-21 04:30:00",
-            "alert_steps": 2
-          },
-          {
-            "start_idx": 20059,
-            "end_idx": 20069,
-            "start_ts": "2020-08-23 19:15:00",
-            "end_ts": "2020-08-23 20:05:00",
-            "alert_steps": 11
-          },
-          {
-            "start_idx": 20635,
-            "end_idx": 20636,
-            "start_ts": "2020-08-26 02:50:00",
-            "end_ts": "2020-08-26 02:55:00",
-            "alert_steps": 2
+            "start_idx": 15345,
+            "end_idx": 15362,
+            "start_ts": "2020-08-03 13:35:00",
+            "end_ts": "2020-08-03 15:50:00",
+            "alert_steps": 18
           }
         ],
         "F3_Jun05": {
           "detected": true,
-          "alert_timestamp": "2020-06-03 10:55:00",
-          "episode_end_timestamp": "2020-06-03 13:20:00",
-          "episode_alert_steps": 30,
-          "lead_before_start_hours": 47.08,
-          "lead_before_end_hours": 99.58,
+          "alert_timestamp": "2020-06-03 10:40:00",
+          "episode_end_timestamp": "2020-06-03 12:55:00",
+          "episode_alert_steps": 28,
+          "lead_before_start_hours": 47.33,
+          "lead_before_end_hours": 99.83,
           "top3_features": [
-            {
-              "feature": "TP3_roll120m",
-              "share_pct": 41.51
-            },
-            {
-              "feature": "TP3_roll30m",
-              "share_pct": 28.25
-            },
             {
               "feature": "DV_pressure_roll30m",
-              "share_pct": 15.71
+              "share_pct": 77.03
+            },
+            {
+              "feature": "DV_pressure_roll120m",
+              "share_pct": 7.72
+            },
+            {
+              "feature": "TP2_roll30m",
+              "share_pct": 7.08
             }
           ]
         },
-        "F3_gain_vs_static_hours": 81.16,
+        "F3_gain_vs_static_hours": 81.41,
         "F4_Jul15": {
           "detected": true,
-          "alert_timestamp": "2020-07-13 15:10:00",
-          "episode_end_timestamp": "2020-07-13 15:50:00",
-          "episode_alert_steps": 9,
-          "lead_before_start_hours": 47.33,
-          "lead_before_end_hours": 51.83,
+          "alert_timestamp": "2020-07-14 02:40:00",
+          "episode_end_timestamp": "2020-07-14 04:15:00",
+          "episode_alert_steps": 20,
+          "lead_before_start_hours": 35.83,
+          "lead_before_end_hours": 40.33,
           "top3_features": [
             {
-              "feature": "TP3_roll30m",
-              "share_pct": 47.7
-            },
-            {
-              "feature": "Oil_temperature_roll120m",
-              "share_pct": 16.5
-            },
-            {
               "feature": "DV_eletric_roll30m",
-              "share_pct": 13.57
+              "share_pct": 70.25
+            },
+            {
+              "feature": "DV_eletric_roll120m",
+              "share_pct": 11.28
+            },
+            {
+              "feature": "Motor_current_roll30m",
+              "share_pct": 8.4
             }
           ]
         },
-        "F4_gain_vs_static_hours": 50.0,
-        "F4_ramp_monotonicity_spearman": 0.7635
+        "F4_gain_vs_static_hours": 38.5,
+        "F4_ramp_monotonicity_spearman": 0.9956
       },
       "hc_a_jun12_jun26": {
         "rows": 3741,
         "start": "2020-06-12 00:55:00",
         "end": "2020-06-25 23:55:00",
-        "min_health": 5.39,
-        "median_health": 99.86,
-        "alert_steps": 792,
-        "episodes_count": 5,
-        "false_alarms_per_week": 2.507
+        "min_health": 4.76,
+        "median_health": 98.45,
+        "alert_steps": 753,
+        "episodes_count": 1,
+        "false_alarms_per_week": 0.501
       },
       "hc_b_aug05_aug19": {
         "rows": 3593,
         "start": "2020-08-05 08:20:00",
         "end": "2020-08-18 23:55:00",
-        "min_health": 0.02,
-        "median_health": 99.94,
-        "alert_steps": 68,
-        "episodes_count": 5,
-        "false_alarms_per_week": 2.564
+        "min_health": 69.71,
+        "median_health": 98.84,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
       },
       "val_F1_Apr18": {
         "detected": true,
-        "alert_timestamp": "2020-04-17 05:00:00",
-        "episode_end_timestamp": "2020-04-17 05:45:00",
-        "episode_alert_steps": 10,
-        "lead_before_start_hours": 19.0,
-        "lead_before_end_hours": 42.98,
+        "alert_timestamp": "2020-04-18 00:50:00",
+        "episode_end_timestamp": "2020-04-19 04:10:00",
+        "episode_alert_steps": 325,
+        "lead_before_start_hours": -0.83,
+        "lead_before_end_hours": 23.15,
         "top3_features": [
           {
-            "feature": "TP3_roll120m",
-            "share_pct": 18.25
+            "feature": "DV_pressure_roll30m",
+            "share_pct": 77.15
           },
           {
-            "feature": "DV_eletric_roll120m",
-            "share_pct": 16.68
+            "feature": "DV_pressure_roll120m",
+            "share_pct": 7.32
           },
           {
-            "feature": "Oil_temperature_roll120m",
-            "share_pct": 16.5
+            "feature": "DV_eletric_roll30m",
+            "share_pct": 6.25
           }
         ]
       },
       "val_F2_May29": {
         "detected": true,
-        "alert_timestamp": "2020-05-30 00:00:00",
-        "episode_end_timestamp": "2020-05-30 08:25:00",
-        "episode_alert_steps": 100,
-        "lead_before_start_hours": -0.5,
-        "lead_before_end_hours": 6.0,
+        "alert_timestamp": "2020-05-29 23:45:00",
+        "episode_end_timestamp": "2020-05-30 07:45:00",
+        "episode_alert_steps": 97,
+        "lead_before_start_hours": -0.25,
+        "lead_before_end_hours": 6.25,
         "top3_features": [
           {
-            "feature": "TP3_roll120m",
-            "share_pct": 36.08
+            "feature": "DV_pressure_roll30m",
+            "share_pct": 78.67
           },
           {
-            "feature": "TP3_roll30m",
-            "share_pct": 32.17
+            "feature": "DV_pressure_roll120m",
+            "share_pct": 8.81
           },
+          {
+            "feature": "DV_eletric_roll30m",
+            "share_pct": 6.17
+          }
+        ]
+      }
+    },
+    "mlp_ae": {
+      "label": "MLP Autoencoder (ONNX)",
+      "artifact_file": "mlp_autoencoder.onnx",
+      "artifact_kb": 6.12,
+      "cpu_score_unseen_ms": 23.13,
+      "calibrator": {
+        "p50": 0.041869,
+        "scale": 0.066723,
+        "z_alert": 47.16863,
+        "k": 0.009133,
+        "ema_span_steps": 6,
+        "ema_span_minutes": 30,
+        "alert_threshold": 65.0,
+        "persistence_steps": 6,
+        "persistence_minutes": 30,
+        "cooldown_hours": 6.0,
+        "val_healthy_p998_z_smooth": 37.7349,
+        "val_healthy_max_z_smooth": 49.2123,
+        "static_alarm_baseline": {
+          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+          "sensor": "TP3",
+          "operator": "<",
+          "static_tp3_threshold_bar": 8.0,
+          "train_healthy_tp3_p01_bar": 8.1831,
+          "persistence_steps": 6,
+          "persistence_minutes": 30
+        }
+      },
+      "unseen_full": {
+        "rows": 22134,
+        "min_health": 0.0,
+        "median_health": 99.14,
+        "total_alert_steps": 1733,
+        "total_alert_minutes": 8665,
+        "episodes_count": 13,
+        "non_failure_episodes_count": 8,
+        "non_failure_fa_per_week": 0.608,
+        "non_failure_episodes": [
+          {
+            "start_idx": 180,
+            "end_idx": 203,
+            "start_ts": "2020-06-01 15:30:00",
+            "end_ts": "2020-06-01 17:25:00",
+            "alert_steps": 24
+          },
+          {
+            "start_idx": 414,
+            "end_idx": 437,
+            "start_ts": "2020-06-02 19:40:00",
+            "end_ts": "2020-06-02 22:30:00",
+            "alert_steps": 24
+          },
+          {
+            "start_idx": 5409,
+            "end_idx": 6159,
+            "start_ts": "2020-06-22 15:55:00",
+            "end_ts": "2020-06-25 06:25:00",
+            "alert_steps": 751
+          },
+          {
+            "start_idx": 9145,
+            "end_idx": 9167,
+            "start_ts": "2020-07-08 18:25:00",
+            "end_ts": "2020-07-08 20:15:00",
+            "alert_steps": 23
+          },
+          {
+            "start_idx": 11024,
+            "end_idx": 11047,
+            "start_ts": "2020-07-17 04:55:00",
+            "end_ts": "2020-07-17 06:50:00",
+            "alert_steps": 24
+          },
+          {
+            "start_idx": 12492,
+            "end_idx": 12578,
+            "start_ts": "2020-07-22 07:20:00",
+            "end_ts": "2020-07-22 14:30:00",
+            "alert_steps": 87
+          },
+          {
+            "start_idx": 14572,
+            "end_idx": 14597,
+            "start_ts": "2020-07-31 01:55:00",
+            "end_ts": "2020-07-31 07:45:00",
+            "alert_steps": 26
+          },
+          {
+            "start_idx": 15344,
+            "end_idx": 15366,
+            "start_ts": "2020-08-03 10:25:00",
+            "end_ts": "2020-08-03 16:10:00",
+            "alert_steps": 23
+          }
+        ],
+        "episodes": [
+          {
+            "start_idx": 180,
+            "end_idx": 203,
+            "start_ts": "2020-06-01 15:30:00",
+            "end_ts": "2020-06-01 17:25:00",
+            "alert_steps": 24
+          },
+          {
+            "start_idx": 414,
+            "end_idx": 437,
+            "start_ts": "2020-06-02 19:40:00",
+            "end_ts": "2020-06-02 22:30:00",
+            "alert_steps": 24
+          },
+          {
+            "start_idx": 583,
+            "end_idx": 612,
+            "start_ts": "2020-06-03 10:40:00",
+            "end_ts": "2020-06-03 13:05:00",
+            "alert_steps": 30
+          },
+          {
+            "start_idx": 1132,
+            "end_idx": 1701,
+            "start_ts": "2020-06-05 10:20:00",
+            "end_ts": "2020-06-07 14:15:00",
+            "alert_steps": 570
+          },
+          {
+            "start_idx": 1702,
+            "end_idx": 1743,
+            "start_ts": "2020-06-08 11:45:00",
+            "end_ts": "2020-06-08 15:40:00",
+            "alert_steps": 42
+          },
+          {
+            "start_idx": 5409,
+            "end_idx": 6159,
+            "start_ts": "2020-06-22 15:55:00",
+            "end_ts": "2020-06-25 06:25:00",
+            "alert_steps": 751
+          },
+          {
+            "start_idx": 9145,
+            "end_idx": 9167,
+            "start_ts": "2020-07-08 18:25:00",
+            "end_ts": "2020-07-08 20:15:00",
+            "alert_steps": 23
+          },
+          {
+            "start_idx": 10343,
+            "end_idx": 10366,
+            "start_ts": "2020-07-14 02:35:00",
+            "end_ts": "2020-07-14 04:30:00",
+            "alert_steps": 24
+          },
+          {
+            "start_idx": 10589,
+            "end_idx": 10673,
+            "start_ts": "2020-07-15 13:10:00",
+            "end_ts": "2020-07-15 20:10:00",
+            "alert_steps": 85
+          },
+          {
+            "start_idx": 11024,
+            "end_idx": 11047,
+            "start_ts": "2020-07-17 04:55:00",
+            "end_ts": "2020-07-17 06:50:00",
+            "alert_steps": 24
+          },
+          {
+            "start_idx": 12492,
+            "end_idx": 12578,
+            "start_ts": "2020-07-22 07:20:00",
+            "end_ts": "2020-07-22 14:30:00",
+            "alert_steps": 87
+          },
+          {
+            "start_idx": 14572,
+            "end_idx": 14597,
+            "start_ts": "2020-07-31 01:55:00",
+            "end_ts": "2020-07-31 07:45:00",
+            "alert_steps": 26
+          },
+          {
+            "start_idx": 15344,
+            "end_idx": 15366,
+            "start_ts": "2020-08-03 10:25:00",
+            "end_ts": "2020-08-03 16:10:00",
+            "alert_steps": 23
+          }
+        ],
+        "F3_Jun05": {
+          "detected": true,
+          "alert_timestamp": "2020-06-03 10:40:00",
+          "episode_end_timestamp": "2020-06-03 13:05:00",
+          "episode_alert_steps": 30,
+          "lead_before_start_hours": 47.33,
+          "lead_before_end_hours": 99.83,
+          "top3_features": [
+            {
+              "feature": "DV_pressure_roll30m",
+              "share_pct": 74.54
+            },
+            {
+              "feature": "DV_pressure_roll120m",
+              "share_pct": 10.22
+            },
+            {
+              "feature": "Motor_current_roll120m",
+              "share_pct": 6.1
+            }
+          ]
+        },
+        "F3_gain_vs_static_hours": 81.41,
+        "F4_Jul15": {
+          "detected": true,
+          "alert_timestamp": "2020-07-14 02:35:00",
+          "episode_end_timestamp": "2020-07-14 04:30:00",
+          "episode_alert_steps": 24,
+          "lead_before_start_hours": 35.92,
+          "lead_before_end_hours": 40.42,
+          "top3_features": [
+            {
+              "feature": "DV_eletric_roll30m",
+              "share_pct": 57.4
+            },
+            {
+              "feature": "TP2_roll30m",
+              "share_pct": 14.02
+            },
+            {
+              "feature": "Motor_current_roll30m",
+              "share_pct": 13.22
+            }
+          ]
+        },
+        "F4_gain_vs_static_hours": 38.59,
+        "F4_ramp_monotonicity_spearman": 0.9933
+      },
+      "hc_a_jun12_jun26": {
+        "rows": 3741,
+        "start": "2020-06-12 00:55:00",
+        "end": "2020-06-25 23:55:00",
+        "min_health": 0.5,
+        "median_health": 99.19,
+        "alert_steps": 751,
+        "episodes_count": 1,
+        "false_alarms_per_week": 0.501
+      },
+      "hc_b_aug05_aug19": {
+        "rows": 3593,
+        "start": "2020-08-05 08:20:00",
+        "end": "2020-08-18 23:55:00",
+        "min_health": 63.84,
+        "median_health": 99.2,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "val_F1_Apr18": {
+        "detected": true,
+        "alert_timestamp": "2020-04-18 00:55:00",
+        "episode_end_timestamp": "2020-04-19 04:10:00",
+        "episode_alert_steps": 324,
+        "lead_before_start_hours": -0.92,
+        "lead_before_end_hours": 23.07,
+        "top3_features": [
           {
             "feature": "DV_pressure_roll30m",
-            "share_pct": 19.27
+            "share_pct": 63.45
+          },
+          {
+            "feature": "DV_pressure_roll120m",
+            "share_pct": 13.54
+          },
+          {
+            "feature": "Motor_current_roll120m",
+            "share_pct": 10.25
+          }
+        ]
+      },
+      "val_F2_May29": {
+        "detected": true,
+        "alert_timestamp": "2020-05-29 23:45:00",
+        "episode_end_timestamp": "2020-05-30 07:50:00",
+        "episode_alert_steps": 98,
+        "lead_before_start_hours": -0.25,
+        "lead_before_end_hours": 6.25,
+        "top3_features": [
+          {
+            "feature": "DV_pressure_roll30m",
+            "share_pct": 70.09
+          },
+          {
+            "feature": "DV_pressure_roll120m",
+            "share_pct": 11.47
+          },
+          {
+            "feature": "Motor_current_roll120m",
+            "share_pct": 7.72
+          }
+        ]
+      }
+    },
+    "cnn1d_ae": {
+      "label": "Causal 1D-CNN Autoencoder (ONNX)",
+      "artifact_file": "cnn1d_autoencoder.onnx",
+      "artifact_kb": 8.37,
+      "cpu_score_unseen_ms": 208.99,
+      "calibrator": {
+        "p50": 0.010859,
+        "scale": 0.009628,
+        "z_alert": 120.515068,
+        "k": 0.003575,
+        "ema_span_steps": 6,
+        "ema_span_minutes": 30,
+        "alert_threshold": 65.0,
+        "persistence_steps": 6,
+        "persistence_minutes": 30,
+        "cooldown_hours": 6.0,
+        "val_healthy_p998_z_smooth": 96.4121,
+        "val_healthy_max_z_smooth": 120.8692,
+        "static_alarm_baseline": {
+          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+          "sensor": "TP3",
+          "operator": "<",
+          "static_tp3_threshold_bar": 8.0,
+          "train_healthy_tp3_p01_bar": 8.1831,
+          "persistence_steps": 6,
+          "persistence_minutes": 30
+        }
+      },
+      "unseen_full": {
+        "rows": 22134,
+        "min_health": 0.0,
+        "median_health": 99.67,
+        "total_alert_steps": 1821,
+        "total_alert_minutes": 9105,
+        "episodes_count": 13,
+        "non_failure_episodes_count": 8,
+        "non_failure_fa_per_week": 0.608,
+        "non_failure_episodes": [
+          {
+            "start_idx": 182,
+            "end_idx": 212,
+            "start_ts": "2020-06-01 15:40:00",
+            "end_ts": "2020-06-01 18:10:00",
+            "alert_steps": 31
+          },
+          {
+            "start_idx": 415,
+            "end_idx": 447,
+            "start_ts": "2020-06-02 19:45:00",
+            "end_ts": "2020-06-02 23:20:00",
+            "alert_steps": 33
+          },
+          {
+            "start_idx": 5412,
+            "end_idx": 6169,
+            "start_ts": "2020-06-22 16:10:00",
+            "end_ts": "2020-06-25 07:15:00",
+            "alert_steps": 758
+          },
+          {
+            "start_idx": 9147,
+            "end_idx": 9177,
+            "start_ts": "2020-07-08 18:35:00",
+            "end_ts": "2020-07-08 21:05:00",
+            "alert_steps": 31
+          },
+          {
+            "start_idx": 11026,
+            "end_idx": 11058,
+            "start_ts": "2020-07-17 05:05:00",
+            "end_ts": "2020-07-17 07:45:00",
+            "alert_steps": 33
+          },
+          {
+            "start_idx": 12494,
+            "end_idx": 12589,
+            "start_ts": "2020-07-22 07:30:00",
+            "end_ts": "2020-07-22 15:25:00",
+            "alert_steps": 96
+          },
+          {
+            "start_idx": 14573,
+            "end_idx": 14606,
+            "start_ts": "2020-07-31 02:00:00",
+            "end_ts": "2020-07-31 08:30:00",
+            "alert_steps": 34
+          },
+          {
+            "start_idx": 15345,
+            "end_idx": 15375,
+            "start_ts": "2020-08-03 13:35:00",
+            "end_ts": "2020-08-03 16:55:00",
+            "alert_steps": 31
+          }
+        ],
+        "episodes": [
+          {
+            "start_idx": 182,
+            "end_idx": 212,
+            "start_ts": "2020-06-01 15:40:00",
+            "end_ts": "2020-06-01 18:10:00",
+            "alert_steps": 31
+          },
+          {
+            "start_idx": 415,
+            "end_idx": 447,
+            "start_ts": "2020-06-02 19:45:00",
+            "end_ts": "2020-06-02 23:20:00",
+            "alert_steps": 33
+          },
+          {
+            "start_idx": 585,
+            "end_idx": 621,
+            "start_ts": "2020-06-03 10:50:00",
+            "end_ts": "2020-06-03 13:50:00",
+            "alert_steps": 37
+          },
+          {
+            "start_idx": 1134,
+            "end_idx": 1701,
+            "start_ts": "2020-06-05 10:30:00",
+            "end_ts": "2020-06-07 14:15:00",
+            "alert_steps": 568
+          },
+          {
+            "start_idx": 1702,
+            "end_idx": 1754,
+            "start_ts": "2020-06-08 11:45:00",
+            "end_ts": "2020-06-08 16:35:00",
+            "alert_steps": 53
+          },
+          {
+            "start_idx": 5412,
+            "end_idx": 6169,
+            "start_ts": "2020-06-22 16:10:00",
+            "end_ts": "2020-06-25 07:15:00",
+            "alert_steps": 758
+          },
+          {
+            "start_idx": 9147,
+            "end_idx": 9177,
+            "start_ts": "2020-07-08 18:35:00",
+            "end_ts": "2020-07-08 21:05:00",
+            "alert_steps": 31
+          },
+          {
+            "start_idx": 10344,
+            "end_idx": 10376,
+            "start_ts": "2020-07-14 02:40:00",
+            "end_ts": "2020-07-14 05:20:00",
+            "alert_steps": 33
+          },
+          {
+            "start_idx": 10600,
+            "end_idx": 10682,
+            "start_ts": "2020-07-15 14:05:00",
+            "end_ts": "2020-07-15 20:55:00",
+            "alert_steps": 83
+          },
+          {
+            "start_idx": 11026,
+            "end_idx": 11058,
+            "start_ts": "2020-07-17 05:05:00",
+            "end_ts": "2020-07-17 07:45:00",
+            "alert_steps": 33
+          },
+          {
+            "start_idx": 12494,
+            "end_idx": 12589,
+            "start_ts": "2020-07-22 07:30:00",
+            "end_ts": "2020-07-22 15:25:00",
+            "alert_steps": 96
+          },
+          {
+            "start_idx": 14573,
+            "end_idx": 14606,
+            "start_ts": "2020-07-31 02:00:00",
+            "end_ts": "2020-07-31 08:30:00",
+            "alert_steps": 34
+          },
+          {
+            "start_idx": 15345,
+            "end_idx": 15375,
+            "start_ts": "2020-08-03 13:35:00",
+            "end_ts": "2020-08-03 16:55:00",
+            "alert_steps": 31
+          }
+        ],
+        "F3_Jun05": {
+          "detected": true,
+          "alert_timestamp": "2020-06-03 10:50:00",
+          "episode_end_timestamp": "2020-06-03 13:50:00",
+          "episode_alert_steps": 37,
+          "lead_before_start_hours": 47.17,
+          "lead_before_end_hours": 99.67,
+          "top3_features": [
+            {
+              "feature": "DV_pressure_roll30m",
+              "share_pct": 37.92
+            },
+            {
+              "feature": "Oil_temperature_roll120m",
+              "share_pct": 34.79
+            },
+            {
+              "feature": "DV_eletric_roll30m",
+              "share_pct": 9.52
+            }
+          ]
+        },
+        "F3_gain_vs_static_hours": 81.25,
+        "F4_Jul15": {
+          "detected": true,
+          "alert_timestamp": "2020-07-14 02:40:00",
+          "episode_end_timestamp": "2020-07-14 05:20:00",
+          "episode_alert_steps": 33,
+          "lead_before_start_hours": 35.83,
+          "lead_before_end_hours": 40.33,
+          "top3_features": [
+            {
+              "feature": "DV_eletric_roll30m",
+              "share_pct": 54.25
+            },
+            {
+              "feature": "TP2_roll30m",
+              "share_pct": 19.51
+            },
+            {
+              "feature": "Motor_current_roll30m",
+              "share_pct": 9.18
+            }
+          ]
+        },
+        "F4_gain_vs_static_hours": 38.5,
+        "F4_ramp_monotonicity_spearman": 0.9784
+      },
+      "hc_a_jun12_jun26": {
+        "rows": 3741,
+        "start": "2020-06-12 00:55:00",
+        "end": "2020-06-25 23:55:00",
+        "min_health": 0.59,
+        "median_health": 99.68,
+        "alert_steps": 758,
+        "episodes_count": 1,
+        "false_alarms_per_week": 0.501
+      },
+      "hc_b_aug05_aug19": {
+        "rows": 3593,
+        "start": "2020-08-05 08:20:00",
+        "end": "2020-08-18 23:55:00",
+        "min_health": 62.5,
+        "median_health": 99.8,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "val_F1_Apr18": {
+        "detected": true,
+        "alert_timestamp": "2020-04-18 01:00:00",
+        "episode_end_timestamp": "2020-04-19 05:00:00",
+        "episode_alert_steps": 333,
+        "lead_before_start_hours": -1.0,
+        "lead_before_end_hours": 22.98,
+        "top3_features": [
+          {
+            "feature": "DV_pressure_roll30m",
+            "share_pct": 41.35
+          },
+          {
+            "feature": "Oil_temperature_roll120m",
+            "share_pct": 25.3
+          },
+          {
+            "feature": "DV_eletric_roll30m",
+            "share_pct": 11.54
+          }
+        ]
+      },
+      "val_F2_May29": {
+        "detected": true,
+        "alert_timestamp": "2020-05-29 23:55:00",
+        "episode_end_timestamp": "2020-05-30 08:50:00",
+        "episode_alert_steps": 106,
+        "lead_before_start_hours": -0.42,
+        "lead_before_end_hours": 6.08,
+        "top3_features": [
+          {
+            "feature": "DV_pressure_roll30m",
+            "share_pct": 38.96
+          },
+          {
+            "feature": "Oil_temperature_roll120m",
+            "share_pct": 29.08
+          },
+          {
+            "feature": "DV_eletric_roll30m",
+            "share_pct": 9.41
           }
         ]
       }
