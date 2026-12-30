@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """
-Step 4: Train, Calibrate, Export (Zero-PyTorch JSON/ONNX), and Exhaustively Benchmark
+Step 4 (Clean Re-Run): Train, Calibrate, Export (Zero-PyTorch JSON/ONNX), and Benchmark
 4 Candidate Unsupervised Anomaly Detection Models on UCI MetroPT-3 Air Compressor:
   1. PCA Reconstruction Error (pure JSON/NumPy)
   2. Ledoit-Wolf Regularized Mahalanobis Distance — ZCA Whitening (pure JSON/NumPy)
   3. MLP Autoencoder (ONNX export, single-snapshot)
   4. Lightweight Causal 1D-CNN Autoencoder (ONNX export, 12-step / 60-min trailing window)
 
-All 4 models share identical zero-leakage chronological splits (Feb-May Train/Val,
-100% of Jun-Aug Locked Unseen), identical 16-feature deterministic causal preprocessing,
-and the exact demo_engine causal EMA + persistence + episode calibration formula.
+Fixes from Step 4B diagnostic:
+- 6 orthogonal core physical sensors (dropping redundant mirror channels COMP, H1, Reservoirs, MPG)
+  x 2 causal rolling windows (30m & 120m) = 12 clean active features
+- Standard-deviation scaling with physical floors (prevents off-state IQR collapse)
+- 6-hour buffer around excluded Feb-May leaks (prevents rolling-tail spillover into Val Healthy)
+- Outlier-safe P99.8 calibration on clean Val Healthy (prevents single-spike z_alert blowup)
 """
 
 from __future__ import annotations
@@ -42,30 +45,32 @@ PROC_CSV = ROOT / "data" / "processed" / "metropt3_5min.csv"
 ART_DIR = ROOT / "artifacts"
 ART_DIR.mkdir(parents=True, exist_ok=True)
 
-# 8 core physical sensors -> 16 deterministic causal rolling features (30m + 180m)
+# 6 orthogonal core physical sensors -> 12 deterministic causal rolling features (30m + 120m)
 BASE_SENSORS = [
     "TP2",
     "TP3",
-    "H1",
     "DV_pressure",
     "Oil_temperature",
     "Motor_current",
     "DV_eletric",
-    "COMP",
 ]
-ROLL_WINDOWS_MIN = [30, 180]
+PHYSICAL_SCALE_FLOORS = {
+    "TP2": 1.0,             # bar
+    "TP3": 0.45,            # bar
+    "DV_pressure": 0.15,    # bar (avoids noise blowup near 0 bar, still strongly flags ~2 bar leaks)
+    "Oil_temperature": 5.0, # deg C
+    "Motor_current": 1.0,   # A
+    "DV_eletric": 0.12,     # duty ratio [0, 1]
+}
+ROLL_WINDOWS_MIN = [30, 120]
 ACTIVE_FEATURES = [
     f"{col}_roll{w}m" for w in ROLL_WINDOWS_MIN for col in BASE_SENSORS
 ]
 NUM_FEATURES = len(ACTIVE_FEATURES)
 
-RAW_CSV_SENSORS = [
-    "TP2", "TP3", "H1", "DV_pressure", "Reservoirs", "Oil_temperature", "Motor_current",
-    "COMP", "DV_eletric", "Towers", "MPG", "LPS", "Pressure_switch", "Oil_level", "Caudal_impulses",
-]
 DROPPED_COLUMNS = [
     "timestamp", "machine_status",
-    "Reservoirs", "MPG", "Oil_level", "Towers", "Pressure_switch", "Caudal_impulses", "LPS",
+    "Reservoirs", "H1", "COMP", "MPG", "Oil_level", "Towers", "Pressure_switch", "Caudal_impulses", "LPS",
 ]
 
 # Exact demo_engine calibration & alerting parameters (5-min cadence)
@@ -74,11 +79,10 @@ EMA_SPAN_STEPS = 6         # 30 min causal EMA
 PERSISTENCE_STEPS = 6      # 30 min consecutive breach
 COOLDOWN_HOURS = 6.0
 ALERT_THRESHOLD = 65.0
-CLIP_BOUND = 15.0
+CLIP_BOUND = 12.0
 CNN_WINDOW_LEN = 12        # 60 min causal trailing window
-Z_ALERT_MARGIN = 1.15      # 15% headroom above worst Validation Healthy z_smooth
+Z_ALERT_MARGIN = 1.20      # 20% headroom above clean Val Healthy P99.8 z_smooth
 
-# Official UCI failure windows (verbatim from Data Description_Metro.pdf)
 OFFICIAL_FAILURES = {
     "F1_Apr18": ("2020-04-18 00:00:00", "2020-04-18 23:59:00"),
     "F2_May29": ("2020-05-29 23:30:00", "2020-05-30 06:00:00"),
@@ -179,17 +183,18 @@ def fit_calibrator(
     mad_scale = float(np.median(np.abs(train_raw - p50)) * 1.4826)
     scale = max(iqr_scale, mad_scale, 1e-6)
 
-    val_max_z = []
-    val_p995_z = []
+    # Concatenate smoothed z across clean Val Healthy segments and use outlier-safe P99.8
+    zs_all = []
     for seg in val_healthy_segments:
         if len(seg) < 12:
             continue
         z = (seg.astype(np.float64) - p50) / scale
-        zs = _causal_ema(z, span=EMA_SPAN_STEPS)
-        val_max_z.append(float(np.max(zs)))
-        val_p995_z.append(float(np.percentile(zs, 99.5)))
+        zs_all.append(_causal_ema(z, span=EMA_SPAN_STEPS))
+    zs_cat = np.concatenate(zs_all)
+    val_p998 = float(np.percentile(zs_cat, 99.8))
+    val_max = float(np.max(zs_cat))
 
-    z_alert = max(max(val_max_z) * Z_ALERT_MARGIN, max(val_p995_z) * 1.30, 4.0)
+    z_alert = max(val_p998 * Z_ALERT_MARGIN, 4.0)
     k = float(-np.log(ALERT_THRESHOLD / 100.0) / z_alert)
 
     return {
@@ -203,7 +208,8 @@ def fit_calibrator(
         "persistence_steps": PERSISTENCE_STEPS,
         "persistence_minutes": PERSISTENCE_STEPS * SAMPLING_INTERVAL_MIN,
         "cooldown_hours": COOLDOWN_HOURS,
-        "val_healthy_max_z_smooth": round(max(val_max_z), 4),
+        "val_healthy_p998_z_smooth": round(val_p998, 4),
+        "val_healthy_max_z_smooth": round(val_max, 4),
         "static_alarm_baseline": static_alarm_info,
     }
 
@@ -212,11 +218,6 @@ def fit_calibrator(
 # Deterministic Feature Derivation & Preprocessing
 # ---------------------------------------------------------------------------
 def derive_causal_features(df_raw: pd.DataFrame) -> pd.DataFrame:
-    """
-    Deterministically derives 16 causal time-based rolling features from the 8 core
-    MetroPT-3 columns. Strictly causal (zero future look-ahead) and respects
-    train-parked timestamp gaps.
-    """
     d = df_raw.sort_values("timestamp").reset_index(drop=True).copy()
     d_idx = d.set_index("timestamp")[BASE_SENSORS]
     parts = []
@@ -224,22 +225,23 @@ def derive_causal_features(df_raw: pd.DataFrame) -> pd.DataFrame:
         rolled = d_idx.rolling(f"{w}min", min_periods=1).mean()
         rolled.columns = [f"{c}_roll{w}m" for c in BASE_SENSORS]
         parts.append(rolled.reset_index(drop=True))
-    feat_df = pd.concat(parts, axis=1)
-    return feat_df[ACTIVE_FEATURES]
+    return pd.concat(parts, axis=1)[ACTIVE_FEATURES]
 
 
 def fit_preprocessing(df_train_healthy: pd.DataFrame, feat_train_healthy: pd.DataFrame) -> Dict:
     arr = feat_train_healthy[ACTIVE_FEATURES].to_numpy(dtype=np.float64, copy=True)
-    center = np.median(arr, axis=0)
-    q75, q25 = np.percentile(arr, [75, 25], axis=0)
-    iqr_scale = (q75 - q25) / 1.349
-    std_scale = np.std(arr, axis=0)
-    # Guard against near-zero IQR on channels that spend >75% of time near zero (e.g. DV_pressure)
-    scale = np.maximum(iqr_scale, np.maximum(0.25 * std_scale, 0.02))
+    center = np.mean(arr, axis=0)
+    std = np.std(arr, axis=0)
+    floors = np.array([
+        PHYSICAL_SCALE_FLOORS[f.rsplit("_roll", 1)[0]] for f in ACTIVE_FEATURES
+    ], dtype=np.float64)
+    scale = np.maximum(std, floors)
 
-    raw_medians = {
-        c: round(float(df_train_healthy[c].median()), 6) for c in BASE_SENSORS
-    }
+    raw_medians = {c: round(float(df_train_healthy[c].median()), 6) for c in BASE_SENSORS}
+
+    print("\nFitted Scaler (Standard Deviation with Physical Floors on Train Healthy):")
+    for fname, c_val, s_val, std_val in zip(ACTIVE_FEATURES, center, scale, std):
+        print(f"  {fname:24s} | mean={c_val:8.4f} | std={std_val:7.4f} | scale_used={s_val:7.4f}")
 
     return {
         "pack_id": "compressor_2",
@@ -256,7 +258,7 @@ def fit_preprocessing(df_train_healthy: pd.DataFrame, feat_train_healthy: pd.Dat
             "frozen_medians": [round(float(x), 6) for x in center],
         },
         "scaler": {
-            "type": "robust_median_iqr_std_floor",
+            "type": "standard_mean_std_physical_floor",
             "center": [round(float(x), 6) for x in center],
             "scale": [round(float(x), 6) for x in scale],
             "clip_bound": CLIP_BOUND,
@@ -285,7 +287,6 @@ def preprocess_df(df_raw: pd.DataFrame, prep: Dict) -> np.ndarray:
 
 
 def make_causal_windows(X: np.ndarray, window_len: int) -> np.ndarray:
-    """Create causal trailing windows (N, F, window_len) with left-edge repeat padding."""
     N, F = X.shape
     pad = np.repeat(X[0:1], window_len - 1, axis=0)
     Xp = np.vstack([pad, X])
@@ -295,8 +296,15 @@ def make_causal_windows(X: np.ndarray, window_len: int) -> np.ndarray:
     return out
 
 
+def dilate_mask(mask: np.ndarray, pad_steps: int) -> np.ndarray:
+    """Dilate a boolean exclusion mask by +/- pad_steps strictly inside train/val."""
+    if pad_steps <= 0 or not mask.any():
+        return mask.copy()
+    kernel = np.ones(2 * pad_steps + 1, dtype=int)
+    return np.convolve(mask.astype(int), kernel, mode="same") > 0
+
+
 def split_contiguous_segments(df: pd.DataFrame, mask: np.ndarray, max_gap_h: float = 2.0) -> List[np.ndarray]:
-    """Return index arrays of contiguous healthy segments (no cross-failure stitching)."""
     idx = np.flatnonzero(mask)
     if len(idx) == 0:
         return []
@@ -322,7 +330,7 @@ def split_contiguous_segments(df: pd.DataFrame, mask: np.ndarray, max_gap_h: flo
 def train_pca(X_tr: np.ndarray, X_vh_segs: List[np.ndarray], X_vf_list: List[np.ndarray]) -> Dict:
     best_cfg = None
     best_ratio = -1.0
-    for n_comp in [4, 5, 6, 7, 8, 9, 10]:
+    for n_comp in [3, 4, 5, 6, 7, 8]:
         pca = PCA(n_components=n_comp, random_state=SEED)
         pca.fit(X_tr)
         P = (pca.components_.T @ pca.components_).astype(np.float64)
@@ -332,8 +340,9 @@ def train_pca(X_tr: np.ndarray, X_vh_segs: List[np.ndarray], X_vf_list: List[np.
             xc = X.astype(np.float64) - mu
             return np.sum((xc - xc @ P) ** 2, axis=1)
 
-        vh_p995 = max(float(np.percentile(_score(v), 99.5)) for v in X_vh_segs if len(v) >= 12)
-        vf_p90 = float(np.mean([np.percentile(_score(v), 90) for v in X_vf_list]))
+        vh_scores = np.concatenate([_score(v) for v in X_vh_segs])
+        vh_p995 = float(np.percentile(vh_scores, 99.5))
+        vf_p90 = float(np.mean([np.percentile(_score(v), 95) for v in X_vf_list]))
         ratio = vf_p90 / max(vh_p995, 1e-6)
         if ratio > best_ratio:
             best_ratio = ratio
@@ -368,8 +377,7 @@ def train_mahalanobis(X_tr: np.ndarray) -> Dict:
     cov = lw.covariance_.astype(np.float64)
 
     eigvals, eigvecs = np.linalg.eigh(cov)
-    # Regularize tiny eigenvalues gently so collinear rolling channels stay numerically stable
-    eig_floor = 0.02
+    eig_floor = 0.05
     eigvals_reg = np.maximum(eigvals, eig_floor)
     W = (eigvecs * (1.0 / np.sqrt(eigvals_reg))) @ eigvecs.T
 
@@ -398,19 +406,19 @@ def score_mahalanobis(X: np.ndarray, cfg: Dict) -> Tuple[np.ndarray, np.ndarray]
 # Model 3: MLP Autoencoder (ONNX)
 # ---------------------------------------------------------------------------
 class CompressorMLPAE(nn.Module):
-    def __init__(self, in_dim: int = NUM_FEATURES, hidden_dim: int = 32, latent_dim: int = 6):
+    def __init__(self, in_dim: int = NUM_FEATURES, hidden_dim: int = 24, latent_dim: int = 5):
         super().__init__()
         self.encoder = nn.Sequential(
             nn.Linear(in_dim, hidden_dim),
             nn.SiLU(),
-            nn.Linear(hidden_dim, 16),
+            nn.Linear(hidden_dim, 12),
             nn.SiLU(),
-            nn.Linear(16, latent_dim),
+            nn.Linear(12, latent_dim),
         )
         self.decoder = nn.Sequential(
-            nn.Linear(latent_dim, 16),
+            nn.Linear(latent_dim, 12),
             nn.SiLU(),
-            nn.Linear(16, hidden_dim),
+            nn.Linear(12, hidden_dim),
             nn.SiLU(),
             nn.Linear(hidden_dim, in_dim),
         )
@@ -421,7 +429,7 @@ class CompressorMLPAE(nn.Module):
 
 def train_mlp_ae(X_tr: np.ndarray, X_vh: np.ndarray) -> Path:
     torch.manual_seed(SEED)
-    model = CompressorMLPAE(in_dim=NUM_FEATURES, hidden_dim=32, latent_dim=6)
+    model = CompressorMLPAE(in_dim=NUM_FEATURES, hidden_dim=24, latent_dim=5)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-3)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=60)
     loss_fn = nn.MSELoss()
@@ -485,15 +493,15 @@ class CompressorCNN1DAE(nn.Module):
     def __init__(self, in_ch: int = NUM_FEATURES):
         super().__init__()
         self.encoder = nn.Sequential(
-            nn.Conv1d(in_ch, 24, kernel_size=3, padding=1),
+            nn.Conv1d(in_ch, 20, kernel_size=3, padding=1),
             nn.SiLU(),
-            nn.Conv1d(24, 8, kernel_size=3, padding=1),
+            nn.Conv1d(20, 6, kernel_size=3, padding=1),
             nn.SiLU(),
         )
         self.decoder = nn.Sequential(
-            nn.Conv1d(8, 24, kernel_size=3, padding=1),
+            nn.Conv1d(6, 20, kernel_size=3, padding=1),
             nn.SiLU(),
-            nn.Conv1d(24, in_ch, kernel_size=3, padding=1),
+            nn.Conv1d(20, in_ch, kernel_size=3, padding=1),
         )
 
     def forward(self, x_seq: torch.Tensor) -> torch.Tensor:
@@ -607,9 +615,7 @@ def match_failure_episode(
     }
 
 
-def evaluate_static_rule(
-    df: pd.DataFrame, breach_mask: np.ndarray, failures: List[str]
-) -> Dict:
+def evaluate_static_rule(df: pd.DataFrame, breach_mask: np.ndarray, failures: List[str]) -> Dict:
     alert = _apply_persistence(breach_mask, PERSISTENCE_STEPS)
     episodes = group_episodes(df["timestamp"], alert, COOLDOWN_HOURS)
     dummy_err = np.zeros((len(df), NUM_FEATURES), dtype=np.float64)
@@ -651,41 +657,44 @@ def main() -> None:
     df["timestamp"] = pd.to_datetime(df["timestamp"])
     df = df.sort_values("timestamp").reset_index(drop=True)
 
-    # Derive features strictly for train/val healthy mask inspection (never touches Jun-Aug)
-    feat_all = derive_causal_features(df)
+    # Split Feb-May vs LOCKED Jun-Aug BEFORE any training-only leak masking
+    df_fm = df.loc[df["timestamp"] < UNSEEN_START].reset_index(drop=True)
+    feat_fm = derive_causal_features(df_fm)
+    ts_fm = df_fm["timestamp"]
+
+    f1_buf = (ts_fm >= pd.Timestamp("2020-04-17 00:00:00")) & (ts_fm <= pd.Timestamp("2020-04-20 00:00:00"))
+    f2_buf = (ts_fm >= pd.Timestamp("2020-05-28 23:30:00")) & (ts_fm <= pd.Timestamp("2020-05-31 06:00:00"))
+    raw_leak_fm = (
+        (feat_fm["DV_eletric_roll120m"] > 0.55)
+        | (feat_fm["DV_pressure_roll30m"] > 0.40)
+        | (feat_fm["DV_eletric_roll30m"] > 0.75)
+        | (feat_fm["TP3_roll30m"] < 7.5)
+    ).to_numpy()
+    # Dilate by +/- 6 hours (72 bars) strictly inside Feb-May so rolling tails never spill into Val Healthy
+    excl_fm = dilate_mask(raw_leak_fm | f1_buf.to_numpy() | f2_buf.to_numpy(), pad_steps=72)
+
+    train_healthy_mask = (ts_fm < TRAIN_END).to_numpy() & (~excl_fm)
+    val_healthy_mask = (ts_fm >= TRAIN_END).to_numpy() & (~excl_fm)
+
+    df_train_h = df_fm.loc[train_healthy_mask].reset_index(drop=True)
+    feat_train_h = feat_fm.loc[train_healthy_mask].reset_index(drop=True)
+
     ts = df["timestamp"]
-
-    # Official failure masks (+/- 24h buffer) ONLY inside Feb-May for clean healthy baseline extraction
-    f1_buf = (ts >= pd.Timestamp("2020-04-17 00:00:00")) & (ts <= pd.Timestamp("2020-04-20 00:00:00"))
-    f2_buf = (ts >= pd.Timestamp("2020-05-28 23:30:00")) & (ts <= pd.Timestamp("2020-05-31 06:00:00"))
-    # Objective healthy-baseline filter inside Feb-May ONLY (excludes unlogged 10-21h stuck leaks found in EDA)
-    unlogged_leak_tr = (feat_all["DV_eletric_roll180m"] > 0.55) | (feat_all["DV_pressure_roll30m"] > 0.40) | (feat_all["DV_eletric_roll30m"] > 0.75)
-
-    train_healthy_mask = (ts < TRAIN_END) & (~f1_buf) & (~unlogged_leak_tr)
-    val_healthy_mask = (ts >= TRAIN_END) & (ts < UNSEEN_START) & (~f2_buf) & (~unlogged_leak_tr)
-
-    df_train_h = df.loc[train_healthy_mask].reset_index(drop=True)
-    feat_train_h = feat_all.loc[train_healthy_mask].reset_index(drop=True)
-    df_val_h = df.loc[val_healthy_mask].reset_index(drop=True)
-
-    # Separate slices for validation sanity check and LOCKED UNSEEN test suite
     df_unseen = df.loc[ts >= UNSEEN_START].reset_index(drop=True)
     df_hc_a = df.loc[(ts >= HC_A_START) & (ts < HC_A_END)].reset_index(drop=True)
     df_hc_b = df.loc[(ts >= HC_B_START) & (ts < HC_B_END)].reset_index(drop=True)
     df_val_f1 = df.loc[(ts >= "2020-04-15 00:00:00") & (ts <= "2020-04-20 00:00:00")].reset_index(drop=True)
     df_val_f2 = df.loc[(ts >= "2020-05-27 00:00:00") & (ts <= "2020-05-31 12:00:00")].reset_index(drop=True)
 
-    print(f"Train Healthy (Feb 01 - May 08 clean): {len(df_train_h):,} bars")
-    print(f"Val Healthy   (May 09 - May 31 clean): {len(df_val_h):,} bars")
+    print(f"Train Healthy (Feb 01 - May 08 clean): {int(train_healthy_mask.sum()):,} bars")
+    print(f"Val Healthy   (May 09 - May 31 clean): {int(val_healthy_mask.sum()):,} bars")
     print(f"LOCKED Unseen (Jun 01 - Sep 01 FULL):  {len(df_unseen):,} bars")
     print(f"LOCKED Control A (Jun 12 - Jun 26):    {len(df_hc_a):,} bars")
     print(f"LOCKED Control B (Aug 05 - Aug 19):    {len(df_hc_b):,} bars")
 
-    # Fit preprocessing strictly on Train Healthy
     prep = fit_preprocessing(df_train_h, feat_train_h)
     (ART_DIR / "preprocessing.json").write_text(json.dumps(prep, indent=2))
 
-    # Static SCADA Alarm Option A: TP3 < 8.0 bar (persistence = 30 min / 6 bars)
     tp3_p01_tr = float(np.percentile(df_train_h["TP3"], 1))
     static_alarm_info = {
         "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
@@ -697,20 +706,14 @@ def main() -> None:
         "persistence_minutes": PERSISTENCE_STEPS * SAMPLING_INTERVAL_MIN,
     }
 
-    # Preprocess each continuous split independently (zero leakage across boundaries!)
-    X_feb_may = preprocess_df(df.loc[ts < UNSEEN_START].reset_index(drop=True), prep)
-    tr_idx_local = np.flatnonzero(train_healthy_mask.loc[ts < UNSEEN_START].to_numpy())
-    vh_idx_local = np.flatnonzero(val_healthy_mask.loc[ts < UNSEEN_START].to_numpy())
+    X_fm = preprocess_df(df_fm, prep)
+    X_tr = X_fm[train_healthy_mask]
+    X_vh = X_fm[val_healthy_mask]
 
-    X_tr = X_feb_may[tr_idx_local]
-    X_vh = X_feb_may[vh_idx_local]
-
-    # Contiguous healthy segments for causal EMA calibration and 1D-CNN windowing (never stitch across leaks!)
-    df_fm = df.loc[ts < UNSEEN_START].reset_index(drop=True)
-    tr_segs_idx = split_contiguous_segments(df_fm, train_healthy_mask.loc[ts < UNSEEN_START].to_numpy())
-    vh_segs_idx = split_contiguous_segments(df_fm, val_healthy_mask.loc[ts < UNSEEN_START].to_numpy())
-    X_tr_segs = [X_feb_may[s] for s in tr_segs_idx]
-    X_vh_segs = [X_feb_may[s] for s in vh_segs_idx]
+    tr_segs_idx = split_contiguous_segments(df_fm, train_healthy_mask)
+    vh_segs_idx = split_contiguous_segments(df_fm, val_healthy_mask)
+    X_tr_segs = [X_fm[s] for s in tr_segs_idx]
+    X_vh_segs = [X_fm[s] for s in vh_segs_idx]
 
     X_val_f1 = preprocess_df(df_val_f1, prep)
     X_val_f2 = preprocess_df(df_val_f2, prep)
@@ -718,7 +721,6 @@ def main() -> None:
     X_hc_a = preprocess_df(df_hc_a, prep)
     X_hc_b = preprocess_df(df_hc_b, prep)
 
-    # Static baselines on Locked Unseen (Option A: TP3 < 8.0 bar, plus LPS > 0.5 logged for reference)
     st_tp3_unseen = evaluate_static_rule(df_unseen, (df_unseen["TP3"] < 8.0).to_numpy(), ["F3_Jun05", "F4_Jul15"])
     st_lps_unseen = evaluate_static_rule(df_unseen, (df_unseen["LPS"] > 0.5).to_numpy(), ["F3_Jun05", "F4_Jul15"])
     st_tp3_hca = evaluate_static_rule(df_hc_a, (df_hc_a["TP3"] < 8.0).to_numpy(), [])
@@ -729,7 +731,6 @@ def main() -> None:
     print(f"Static Ref (LPS > 0.5, 30m)          on LOCKED Unseen: Eps={st_lps_unseen['episodes_count']} | "
           f"F3={st_lps_unseen['failures']['F3_Jun05']} | F4={st_lps_unseen['failures']['F4_Jul15']}")
 
-    # Train & export all 4 candidate models
     print("\n--- Training & Exporting 4 Candidate Models ---")
     pca_cfg = train_pca(X_tr, X_vh_segs, [X_val_f1, X_val_f2])
     mah_cfg = train_mahalanobis(X_tr)
@@ -779,23 +780,21 @@ def main() -> None:
         "models": {},
     }
 
-    print("\n" + "=" * 110)
-    print("EXHAUSTIVE 4-MODEL BENCHMARK (ZERO-PYTORCH CPU SCORING ON LOCKED UNSEEN JUN–AUG 2020)")
-    print("=" * 110)
+    print("\n" + "=" * 112)
+    print("EXHAUSTIVE 4-MODEL BENCHMARK (ZERO-PYTORCH CPU SCORING ON LOCKED UNSEEN JUN-AUG 2020)")
+    print("=" * 112)
 
-    # F4 monotonic degradation check window (Jul 14 22:00 -> Jul 15 17:30)
     f4_mono_mask = (df_unseen["timestamp"] >= "2020-07-14 22:00:00") & (df_unseen["timestamp"] <= "2020-07-15 17:30:00")
+    unseen_weeks = (df_unseen["timestamp"].iloc[-1] - df_unseen["timestamp"].iloc[0]).total_seconds() / (86400.0 * 7.0)
 
     for mkey, minfo in models.items():
         scorer = minfo["scorer"]
 
-        # Calibrate strictly on Train Healthy + Validation Healthy segments
         tr_raw_segs = [scorer(seg)[0] for seg in X_tr_segs]
         vh_raw_segs = [scorer(seg)[0] for seg in X_vh_segs]
         cal = fit_calibrator(np.concatenate(tr_raw_segs), vh_raw_segs, static_alarm_info)
         (ART_DIR / f"calibrator_{mkey}.json").write_text(json.dumps(cal, indent=2))
 
-        # Benchmark CPU inference latency on full 3-month Locked Unseen (22,134 rows)
         _ = scorer(X_unseen)
         t0 = time.perf_counter()
         for _ in range(3):
@@ -807,7 +806,6 @@ def main() -> None:
         f3_m = match_failure_episode(df_unseen, eps_u, err_u, *OFFICIAL_FAILURES["F3_Jun05"], lookback_h=48.0)
         f4_m = match_failure_episode(df_unseen, eps_u, err_u, *OFFICIAL_FAILURES["F4_Jul15"], lookback_h=48.0)
 
-        # Count non-failure episodes across the full 92-day unseen span (outside F3 & F4 +/- 48h, excl Jun08 maintenance test)
         non_fail_eps = []
         for ep in eps_u:
             es, ee = pd.Timestamp(ep["start_ts"]), pd.Timestamp(ep["end_ts"])
@@ -816,11 +814,9 @@ def main() -> None:
             if not (near_f3 or near_f4):
                 non_fail_eps.append(ep)
 
-        # Monotonicity on F4 progressive ramp
         h_f4_ramp = h_u[f4_mono_mask.to_numpy()]
         rho_f4, _ = spearmanr(np.arange(len(h_f4_ramp)), -h_f4_ramp)
 
-        # Evaluate BOTH 14-day locked healthy controls independently (exact Tab-B simulation!)
         raw_hca, _ = scorer(X_hc_a)
         h_hca, a_hca, _ = apply_calibration(raw_hca, cal)
         hc_a_res = eval_healthy_control(df_hc_a, h_hca, a_hca)
@@ -829,7 +825,6 @@ def main() -> None:
         h_hcb, a_hcb, _ = apply_calibration(raw_hcb, cal)
         hc_b_res = eval_healthy_control(df_hc_b, h_hcb, a_hcb)
 
-        # Also evaluate validation failures F1 & F2
         raw_f1, err_f1 = scorer(X_val_f1)
         _, a_f1, _ = apply_calibration(raw_f1, cal)
         f1_m = match_failure_episode(df_val_f1, group_episodes(df_val_f1["timestamp"], a_f1, COOLDOWN_HOURS), err_f1, *OFFICIAL_FAILURES["F1_Apr18"], lookback_h=24.0)
@@ -838,7 +833,6 @@ def main() -> None:
         _, a_f2, _ = apply_calibration(raw_f2, cal)
         f2_m = match_failure_episode(df_val_f2, group_episodes(df_val_f2["timestamp"], a_f2, COOLDOWN_HOURS), err_f2, *OFFICIAL_FAILURES["F2_May29"], lookback_h=24.0)
 
-        # Save numpy arrays for Phase 5 charting & sensitivity sweeps
         np.savez_compressed(
             ART_DIR / f"eval_outputs_{mkey}.npz",
             u_raw=raw_u, u_health=h_u, u_alert=a_u, u_z=z_u, u_err=err_u,
@@ -849,7 +843,6 @@ def main() -> None:
         f3_gain = round(f3_m["lead_before_end_hours"] - st_tp3_unseen["failures"]["F3_Jun05"]["lead_before_end_hours"], 2) if f3_m["detected"] else None
         f4_gain = round(f4_m["lead_before_end_hours"] - st_tp3_unseen["failures"]["F4_Jul15"]["lead_before_end_hours"], 2) if f4_m["detected"] else None
 
-        unseen_weeks = (df_unseen["timestamp"].iloc[-1] - df_unseen["timestamp"].iloc[0]).total_seconds() / (86400.0 * 7.0)
         results["models"][mkey] = {
             "label": minfo["label"],
             "artifact_file": minfo["artifact_file"],
@@ -884,14 +877,14 @@ def main() -> None:
         nf_str = [f"{e['start_ts']}->{e['end_ts']}({e['alert_steps']})" for e in non_fail_eps]
         print(
             f"\n[{mkey.upper()}] {minfo['label']} | Size: {minfo['artifact_kb']} KB | CPU (22k rows): {cpu_ms:.2f} ms\n"
-            f"  Calibrator: p50={cal['p50']:.3f}, scale={cal['scale']:.3f}, z_alert={cal['z_alert']:.3f}, k={cal['k']:.5f}\n"
+            f"  Calibrator: p50={cal['p50']:.3f}, scale={cal['scale']:.3f}, z_alert={cal['z_alert']:.3f} (valP99.8={cal['val_healthy_p998_z_smooth']}), k={cal['k']:.5f}\n"
             f"  LOCKED F3 (Jun 05 10:00->Jun 07 14:30): Alert={f3_m['alert_timestamp']} | "
             f"LeadStart={f3_m['lead_before_start_hours']}h | LeadEnd={f3_m['lead_before_end_hours']}h [+{f3_gain}h vs Static] | Top3=[{f3_t3}]\n"
             f"  LOCKED F4 (Jul 15 14:30->Jul 15 19:00): Alert={f4_m['alert_timestamp']} | "
             f"LeadStart={f4_m['lead_before_start_hours']}h | LeadEnd={f4_m['lead_before_end_hours']}h [+{f4_gain}h vs Static] | Mono={rho_f4:.4f} | Top3=[{f4_t3}]\n"
             f"  LOCKED Full 92d: TotalEps={len(eps_u)} | NonFailEps={len(non_fail_eps)} ({len(non_fail_eps)/unseen_weeks:.3f}/wk) -> {nf_str}\n"
-            f"  LOCKED Control A (Jun 12–26, 14d): Eps={hc_a_res['episodes_count']} | FA/wk={hc_a_res['false_alarms_per_week']} | MinH={hc_a_res['min_health']} | MedH={hc_a_res['median_health']}\n"
-            f"  LOCKED Control B (Aug 05–19, 14d): Eps={hc_b_res['episodes_count']} | FA/wk={hc_b_res['false_alarms_per_week']} | MinH={hc_b_res['min_health']} | MedH={hc_b_res['median_health']}\n"
+            f"  LOCKED Control A (Jun 12-26, 14d): Eps={hc_a_res['episodes_count']} | FA/wk={hc_a_res['false_alarms_per_week']} | MinH={hc_a_res['min_health']} | MedH={hc_a_res['median_health']}\n"
+            f"  LOCKED Control B (Aug 05-19, 14d): Eps={hc_b_res['episodes_count']} | FA/wk={hc_b_res['false_alarms_per_week']} | MinH={hc_b_res['min_health']} | MedH={hc_b_res['median_health']}\n"
             f"  VAL F1 (Apr 18): Alert={f1_m['alert_timestamp']} (LeadEnd={f1_m['lead_before_end_hours']}h) | "
             f"VAL F2 (May 29): Alert={f2_m['alert_timestamp']} (LeadEnd={f2_m['lead_before_end_hours']}h)"
         )
