@@ -1,0 +1,675 @@
+{
+  "static_alarm_baseline": {
+    "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+    "sensor": "TP3",
+    "operator": "<",
+    "static_tp3_threshold_bar": 8.0,
+    "train_healthy_tp3_p01_bar": 8.1867,
+    "persistence_steps": 6,
+    "persistence_minutes": 30
+  },
+  "static_results": {
+    "tp3_lt_8_unseen": {
+      "episodes_count": 8,
+      "total_alert_steps": 271,
+      "episodes": [
+        {
+          "start_idx": 412,
+          "end_idx": 417,
+          "start_ts": "2020-06-02 19:30:00",
+          "end_ts": "2020-06-02 20:50:00",
+          "alert_steps": 6
+        },
+        {
+          "start_idx": 1493,
+          "end_idx": 1701,
+          "start_ts": "2020-06-06 20:05:00",
+          "end_ts": "2020-06-07 14:15:00",
+          "alert_steps": 209
+        },
+        {
+          "start_idx": 1702,
+          "end_idx": 1712,
+          "start_ts": "2020-06-08 11:45:00",
+          "end_ts": "2020-06-08 12:35:00",
+          "alert_steps": 11
+        },
+        {
+          "start_idx": 10342,
+          "end_idx": 10346,
+          "start_ts": "2020-07-14 02:30:00",
+          "end_ts": "2020-07-14 02:50:00",
+          "alert_steps": 5
+        },
+        {
+          "start_idx": 10637,
+          "end_idx": 10656,
+          "start_ts": "2020-07-15 17:10:00",
+          "end_ts": "2020-07-15 18:45:00",
+          "alert_steps": 20
+        },
+        {
+          "start_idx": 11021,
+          "end_idx": 11030,
+          "start_ts": "2020-07-17 04:40:00",
+          "end_ts": "2020-07-17 05:25:00",
+          "alert_steps": 10
+        },
+        {
+          "start_idx": 14570,
+          "end_idx": 14576,
+          "start_ts": "2020-07-31 01:45:00",
+          "end_ts": "2020-07-31 06:00:00",
+          "alert_steps": 7
+        },
+        {
+          "start_idx": 15343,
+          "end_idx": 15345,
+          "start_ts": "2020-08-03 10:20:00",
+          "end_ts": "2020-08-03 13:35:00",
+          "alert_steps": 3
+        }
+      ],
+      "failures": {
+        "F3_Jun05": {
+          "detected": true,
+          "timestamp": "2020-06-06 20:05:00",
+          "lead_before_start_hours": -34.08,
+          "lead_before_end_hours": 18.42
+        },
+        "F4_Jul15": {
+          "detected": true,
+          "timestamp": "2020-07-15 17:10:00",
+          "lead_before_start_hours": -2.67,
+          "lead_before_end_hours": 1.83
+        }
+      }
+    },
+    "lps_gt_05_unseen": {
+      "episodes_count": 6,
+      "total_alert_steps": 34,
+      "episodes": [
+        {
+          "start_idx": 416,
+          "end_idx": 417,
+          "start_ts": "2020-06-02 19:50:00",
+          "end_ts": "2020-06-02 20:50:00",
+          "alert_steps": 2
+        },
+        {
+          "start_idx": 1707,
+          "end_idx": 1710,
+          "start_ts": "2020-06-08 12:10:00",
+          "end_ts": "2020-06-08 12:25:00",
+          "alert_steps": 4
+        },
+        {
+          "start_idx": 10344,
+          "end_idx": 10345,
+          "start_ts": "2020-07-14 02:40:00",
+          "end_ts": "2020-07-14 02:45:00",
+          "alert_steps": 2
+        },
+        {
+          "start_idx": 10644,
+          "end_idx": 10656,
+          "start_ts": "2020-07-15 17:45:00",
+          "end_ts": "2020-07-15 18:45:00",
+          "alert_steps": 13
+        },
+        {
+          "start_idx": 11022,
+          "end_idx": 11030,
+          "start_ts": "2020-07-17 04:45:00",
+          "end_ts": "2020-07-17 05:25:00",
+          "alert_steps": 9
+        },
+        {
+          "start_idx": 14573,
+          "end_idx": 14576,
+          "start_ts": "2020-07-31 02:00:00",
+          "end_ts": "2020-07-31 06:00:00",
+          "alert_steps": 4
+        }
+      ],
+      "failures": {
+        "F3_Jun05": {
+          "detected": false,
+          "timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null
+        },
+        "F4_Jul15": {
+          "detected": true,
+          "timestamp": "2020-07-15 17:45:00",
+          "lead_before_start_hours": -3.25,
+          "lead_before_end_hours": 1.25
+        }
+      }
+    },
+    "tp3_lt_8_hc_a_jun": 0,
+    "tp3_lt_8_hc_b_aug": 0
+  },
+  "models": {
+    "pca": {
+      "label": "PCA Reconstruction (JSON)",
+      "artifact_file": "pca_model.json",
+      "artifact_kb": 7.87,
+      "cpu_score_unseen_ms": 16.1,
+      "calibrator": {
+        "p50": 0.087109,
+        "scale": 0.105453,
+        "z_alert": 741.910768,
+        "k": 0.000581,
+        "ema_span_steps": 6,
+        "ema_span_minutes": 30,
+        "alert_threshold": 65.0,
+        "persistence_steps": 6,
+        "persistence_minutes": 30,
+        "cooldown_hours": 6.0,
+        "val_healthy_max_z_smooth": 587.2834,
+        "static_alarm_baseline": {
+          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+          "sensor": "TP3",
+          "operator": "<",
+          "static_tp3_threshold_bar": 8.0,
+          "train_healthy_tp3_p01_bar": 8.1867,
+          "persistence_steps": 6,
+          "persistence_minutes": 30
+        }
+      },
+      "unseen_full": {
+        "rows": 22134,
+        "min_health": 41.28,
+        "median_health": 99.98,
+        "total_alert_steps": 94,
+        "total_alert_minutes": 470,
+        "episodes_count": 2,
+        "non_failure_episodes_count": 2,
+        "non_failure_fa_per_week": 0.152,
+        "non_failure_episodes": [
+          {
+            "start_idx": 422,
+            "end_idx": 433,
+            "start_ts": "2020-06-02 21:15:00",
+            "end_ts": "2020-06-02 22:10:00",
+            "alert_steps": 12
+          },
+          {
+            "start_idx": 12501,
+            "end_idx": 12582,
+            "start_ts": "2020-07-22 08:05:00",
+            "end_ts": "2020-07-22 14:50:00",
+            "alert_steps": 82
+          }
+        ],
+        "episodes": [
+          {
+            "start_idx": 422,
+            "end_idx": 433,
+            "start_ts": "2020-06-02 21:15:00",
+            "end_ts": "2020-06-02 22:10:00",
+            "alert_steps": 12
+          },
+          {
+            "start_idx": 12501,
+            "end_idx": 12582,
+            "start_ts": "2020-07-22 08:05:00",
+            "end_ts": "2020-07-22 14:50:00",
+            "alert_steps": 82
+          }
+        ],
+        "F3_Jun05": {
+          "detected": false,
+          "alert_timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null,
+          "top3_features": []
+        },
+        "F3_gain_vs_static_hours": null,
+        "F4_Jul15": {
+          "detected": false,
+          "alert_timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null,
+          "top3_features": []
+        },
+        "F4_gain_vs_static_hours": null,
+        "F4_ramp_monotonicity_spearman": 0.9073
+      },
+      "hc_a_jun12_jun26": {
+        "rows": 3741,
+        "start": "2020-06-12 00:55:00",
+        "end": "2020-06-25 23:55:00",
+        "min_health": 70.32,
+        "median_health": 99.96,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "hc_b_aug05_aug19": {
+        "rows": 3593,
+        "start": "2020-08-05 08:20:00",
+        "end": "2020-08-18 23:55:00",
+        "min_health": 89.45,
+        "median_health": 99.99,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "val_F1_Apr18": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      },
+      "val_F2_May29": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      }
+    },
+    "mahalanobis": {
+      "label": "Ledoit-Wolf Mahalanobis ZCA (JSON)",
+      "artifact_file": "mahalanobis_model.json",
+      "artifact_kb": 5.19,
+      "cpu_score_unseen_ms": 29.55,
+      "calibrator": {
+        "p50": 5.223885,
+        "scale": 4.755224,
+        "z_alert": 760.310764,
+        "k": 0.000567,
+        "ema_span_steps": 6,
+        "ema_span_minutes": 30,
+        "alert_threshold": 65.0,
+        "persistence_steps": 6,
+        "persistence_minutes": 30,
+        "cooldown_hours": 6.0,
+        "val_healthy_max_z_smooth": 600.8442,
+        "static_alarm_baseline": {
+          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+          "sensor": "TP3",
+          "operator": "<",
+          "static_tp3_threshold_bar": 8.0,
+          "train_healthy_tp3_p01_bar": 8.1867,
+          "persistence_steps": 6,
+          "persistence_minutes": 30
+        }
+      },
+      "unseen_full": {
+        "rows": 22134,
+        "min_health": 45.13,
+        "median_health": 99.96,
+        "total_alert_steps": 87,
+        "total_alert_minutes": 435,
+        "episodes_count": 2,
+        "non_failure_episodes_count": 2,
+        "non_failure_fa_per_week": 0.152,
+        "non_failure_episodes": [
+          {
+            "start_idx": 416,
+            "end_idx": 430,
+            "start_ts": "2020-06-02 19:50:00",
+            "end_ts": "2020-06-02 21:55:00",
+            "alert_steps": 15
+          },
+          {
+            "start_idx": 12497,
+            "end_idx": 12568,
+            "start_ts": "2020-07-22 07:45:00",
+            "end_ts": "2020-07-22 13:40:00",
+            "alert_steps": 72
+          }
+        ],
+        "episodes": [
+          {
+            "start_idx": 416,
+            "end_idx": 430,
+            "start_ts": "2020-06-02 19:50:00",
+            "end_ts": "2020-06-02 21:55:00",
+            "alert_steps": 15
+          },
+          {
+            "start_idx": 12497,
+            "end_idx": 12568,
+            "start_ts": "2020-07-22 07:45:00",
+            "end_ts": "2020-07-22 13:40:00",
+            "alert_steps": 72
+          }
+        ],
+        "F3_Jun05": {
+          "detected": false,
+          "alert_timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null,
+          "top3_features": []
+        },
+        "F3_gain_vs_static_hours": null,
+        "F4_Jul15": {
+          "detected": false,
+          "alert_timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null,
+          "top3_features": []
+        },
+        "F4_gain_vs_static_hours": null,
+        "F4_ramp_monotonicity_spearman": 0.9608
+      },
+      "hc_a_jun12_jun26": {
+        "rows": 3741,
+        "start": "2020-06-12 00:55:00",
+        "end": "2020-06-25 23:55:00",
+        "min_health": 70.71,
+        "median_health": 99.94,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "hc_b_aug05_aug19": {
+        "rows": 3593,
+        "start": "2020-08-05 08:20:00",
+        "end": "2020-08-18 23:55:00",
+        "min_health": 83.99,
+        "median_health": 99.97,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "val_F1_Apr18": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      },
+      "val_F2_May29": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      }
+    },
+    "mlp_ae": {
+      "label": "MLP Autoencoder (ONNX)",
+      "artifact_file": "mlp_autoencoder.onnx",
+      "artifact_kb": 11.61,
+      "cpu_score_unseen_ms": 19.04,
+      "calibrator": {
+        "p50": 0.320278,
+        "scale": 0.374207,
+        "z_alert": 522.364391,
+        "k": 0.000825,
+        "ema_span_steps": 6,
+        "ema_span_minutes": 30,
+        "alert_threshold": 65.0,
+        "persistence_steps": 6,
+        "persistence_minutes": 30,
+        "cooldown_hours": 6.0,
+        "val_healthy_max_z_smooth": 413.123,
+        "static_alarm_baseline": {
+          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+          "sensor": "TP3",
+          "operator": "<",
+          "static_tp3_threshold_bar": 8.0,
+          "train_healthy_tp3_p01_bar": 8.1867,
+          "persistence_steps": 6,
+          "persistence_minutes": 30
+        }
+      },
+      "unseen_full": {
+        "rows": 22134,
+        "min_health": 36.45,
+        "median_health": 99.93,
+        "total_alert_steps": 99,
+        "total_alert_minutes": 495,
+        "episodes_count": 5,
+        "non_failure_episodes_count": 2,
+        "non_failure_fa_per_week": 0.152,
+        "non_failure_episodes": [
+          {
+            "start_idx": 416,
+            "end_idx": 419,
+            "start_ts": "2020-06-02 19:50:00",
+            "end_ts": "2020-06-02 21:00:00",
+            "alert_steps": 4
+          },
+          {
+            "start_idx": 12498,
+            "end_idx": 12575,
+            "start_ts": "2020-07-22 07:50:00",
+            "end_ts": "2020-07-22 14:15:00",
+            "alert_steps": 78
+          }
+        ],
+        "episodes": [
+          {
+            "start_idx": 416,
+            "end_idx": 419,
+            "start_ts": "2020-06-02 19:50:00",
+            "end_ts": "2020-06-02 21:00:00",
+            "alert_steps": 4
+          },
+          {
+            "start_idx": 1493,
+            "end_idx": 1498,
+            "start_ts": "2020-06-06 20:05:00",
+            "end_ts": "2020-06-06 20:30:00",
+            "alert_steps": 6
+          },
+          {
+            "start_idx": 1573,
+            "end_idx": 1574,
+            "start_ts": "2020-06-07 03:35:00",
+            "end_ts": "2020-06-07 03:40:00",
+            "alert_steps": 2
+          },
+          {
+            "start_idx": 1707,
+            "end_idx": 1715,
+            "start_ts": "2020-06-08 12:10:00",
+            "end_ts": "2020-06-08 12:50:00",
+            "alert_steps": 9
+          },
+          {
+            "start_idx": 12498,
+            "end_idx": 12575,
+            "start_ts": "2020-07-22 07:50:00",
+            "end_ts": "2020-07-22 14:15:00",
+            "alert_steps": 78
+          }
+        ],
+        "F3_Jun05": {
+          "detected": true,
+          "alert_timestamp": "2020-06-06 20:05:00",
+          "episode_end_timestamp": "2020-06-06 20:30:00",
+          "episode_alert_steps": 6,
+          "lead_before_start_hours": -34.08,
+          "lead_before_end_hours": 18.42,
+          "top3_features": [
+            {
+              "feature": "DV_pressure_roll30m",
+              "share_pct": 28.6
+            },
+            {
+              "feature": "Motor_current_roll180m",
+              "share_pct": 16.42
+            },
+            {
+              "feature": "Motor_current_roll30m",
+              "share_pct": 8.9
+            }
+          ]
+        },
+        "F3_gain_vs_static_hours": 0.0,
+        "F4_Jul15": {
+          "detected": false,
+          "alert_timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null,
+          "top3_features": []
+        },
+        "F4_gain_vs_static_hours": null,
+        "F4_ramp_monotonicity_spearman": 0.9608
+      },
+      "hc_a_jun12_jun26": {
+        "rows": 3741,
+        "start": "2020-06-12 00:55:00",
+        "end": "2020-06-25 23:55:00",
+        "min_health": 79.66,
+        "median_health": 99.93,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "hc_b_aug05_aug19": {
+        "rows": 3593,
+        "start": "2020-08-05 08:20:00",
+        "end": "2020-08-18 23:55:00",
+        "min_health": 85.26,
+        "median_health": 99.95,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "val_F1_Apr18": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      },
+      "val_F2_May29": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      }
+    },
+    "cnn1d_ae": {
+      "label": "Causal 1D-CNN Autoencoder (ONNX)",
+      "artifact_file": "cnn1d_autoencoder.onnx",
+      "artifact_kb": 15.63,
+      "cpu_score_unseen_ms": 380.96,
+      "calibrator": {
+        "p50": 0.197555,
+        "scale": 0.166154,
+        "z_alert": 854.255553,
+        "k": 0.000504,
+        "ema_span_steps": 6,
+        "ema_span_minutes": 30,
+        "alert_threshold": 65.0,
+        "persistence_steps": 6,
+        "persistence_minutes": 30,
+        "cooldown_hours": 6.0,
+        "val_healthy_max_z_smooth": 661.2064,
+        "static_alarm_baseline": {
+          "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+          "sensor": "TP3",
+          "operator": "<",
+          "static_tp3_threshold_bar": 8.0,
+          "train_healthy_tp3_p01_bar": 8.1867,
+          "persistence_steps": 6,
+          "persistence_minutes": 30
+        }
+      },
+      "unseen_full": {
+        "rows": 22134,
+        "min_health": 25.23,
+        "median_health": 99.97,
+        "total_alert_steps": 83,
+        "total_alert_minutes": 415,
+        "episodes_count": 2,
+        "non_failure_episodes_count": 2,
+        "non_failure_fa_per_week": 0.152,
+        "non_failure_episodes": [
+          {
+            "start_idx": 421,
+            "end_idx": 429,
+            "start_ts": "2020-06-02 21:10:00",
+            "end_ts": "2020-06-02 21:50:00",
+            "alert_steps": 9
+          },
+          {
+            "start_idx": 12501,
+            "end_idx": 12574,
+            "start_ts": "2020-07-22 08:05:00",
+            "end_ts": "2020-07-22 14:10:00",
+            "alert_steps": 74
+          }
+        ],
+        "episodes": [
+          {
+            "start_idx": 421,
+            "end_idx": 429,
+            "start_ts": "2020-06-02 21:10:00",
+            "end_ts": "2020-06-02 21:50:00",
+            "alert_steps": 9
+          },
+          {
+            "start_idx": 12501,
+            "end_idx": 12574,
+            "start_ts": "2020-07-22 08:05:00",
+            "end_ts": "2020-07-22 14:10:00",
+            "alert_steps": 74
+          }
+        ],
+        "F3_Jun05": {
+          "detected": false,
+          "alert_timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null,
+          "top3_features": []
+        },
+        "F3_gain_vs_static_hours": null,
+        "F4_Jul15": {
+          "detected": false,
+          "alert_timestamp": null,
+          "lead_before_start_hours": null,
+          "lead_before_end_hours": null,
+          "top3_features": []
+        },
+        "F4_gain_vs_static_hours": null,
+        "F4_ramp_monotonicity_spearman": 0.7901
+      },
+      "hc_a_jun12_jun26": {
+        "rows": 3741,
+        "start": "2020-06-12 00:55:00",
+        "end": "2020-06-25 23:55:00",
+        "min_health": 75.19,
+        "median_health": 99.95,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "hc_b_aug05_aug19": {
+        "rows": 3593,
+        "start": "2020-08-05 08:20:00",
+        "end": "2020-08-18 23:55:00",
+        "min_health": 87.28,
+        "median_health": 99.98,
+        "alert_steps": 0,
+        "episodes_count": 0,
+        "false_alarms_per_week": 0.0
+      },
+      "val_F1_Apr18": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      },
+      "val_F2_May29": {
+        "detected": false,
+        "alert_timestamp": null,
+        "lead_before_start_hours": null,
+        "lead_before_end_hours": null,
+        "top3_features": []
+      }
+    }
+  }
+}

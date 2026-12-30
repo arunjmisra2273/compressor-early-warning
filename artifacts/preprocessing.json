@@ -1,0 +1,120 @@
+{
+  "pack_id": "compressor_2",
+  "base_sensors": [
+    "TP2",
+    "TP3",
+    "H1",
+    "DV_pressure",
+    "Oil_temperature",
+    "Motor_current",
+    "DV_eletric",
+    "COMP"
+  ],
+  "rolling_windows_minutes": [
+    30,
+    180
+  ],
+  "active_features": [
+    "TP2_roll30m",
+    "TP3_roll30m",
+    "H1_roll30m",
+    "DV_pressure_roll30m",
+    "Oil_temperature_roll30m",
+    "Motor_current_roll30m",
+    "DV_eletric_roll30m",
+    "COMP_roll30m",
+    "TP2_roll180m",
+    "TP3_roll180m",
+    "H1_roll180m",
+    "DV_pressure_roll180m",
+    "Oil_temperature_roll180m",
+    "Motor_current_roll180m",
+    "DV_eletric_roll180m",
+    "COMP_roll180m"
+  ],
+  "dropped_columns": [
+    "timestamp",
+    "machine_status",
+    "Reservoirs",
+    "MPG",
+    "Oil_level",
+    "Towers",
+    "Pressure_switch",
+    "Caudal_impulses",
+    "LPS"
+  ],
+  "sampling_interval_minutes": 5,
+  "off_state_filter": null,
+  "off_state_policy": "Standby / motor-off bars (Motor_current ~ 0 A) modeled explicitly as healthy operation.",
+  "imputation": {
+    "ffill_limit": 3,
+    "base_sensor_frozen_medians": {
+      "TP2": -0.012067,
+      "TP3": 9.0035,
+      "H1": 8.7234,
+      "DV_pressure": -0.021806,
+      "Oil_temperature": 58.004,
+      "Motor_current": 0.294,
+      "DV_eletric": 0.0,
+      "COMP": 1.0
+    },
+    "frozen_medians": [
+      0.622393,
+      9.0201,
+      8.314383,
+      -0.019523,
+      58.3005,
+      1.33947,
+      0.071505,
+      0.928495,
+      0.683122,
+      9.016694,
+      8.276253,
+      -0.01647,
+      58.149686,
+      1.425031,
+      0.077778,
+      0.922342
+    ]
+  },
+  "scaler": {
+    "type": "robust_median_iqr_std_floor",
+    "center": [
+      0.622393,
+      9.0201,
+      8.314383,
+      -0.019523,
+      58.3005,
+      1.33947,
+      0.071505,
+      0.928495,
+      0.683122,
+      9.016694,
+      8.276253,
+      -0.01647,
+      58.149686,
+      1.425031,
+      0.077778,
+      0.922342
+    ],
+    "scale": [
+      0.224685,
+      0.116753,
+      0.252545,
+      0.02,
+      3.634112,
+      0.369031,
+      0.028695,
+      0.028827,
+      0.257745,
+      0.067714,
+      0.232654,
+      0.02,
+      3.737254,
+      0.351473,
+      0.029746,
+      0.029669
+    ],
+    "clip_bound": 15.0
+  }
+}

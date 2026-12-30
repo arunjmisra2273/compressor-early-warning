@@ -1,0 +1,22 @@
+{
+  "p50": 0.087109,
+  "scale": 0.105453,
+  "z_alert": 741.910768,
+  "k": 0.000581,
+  "ema_span_steps": 6,
+  "ema_span_minutes": 30,
+  "alert_threshold": 65.0,
+  "persistence_steps": 6,
+  "persistence_minutes": 30,
+  "cooldown_hours": 6.0,
+  "val_healthy_max_z_smooth": 587.2834,
+  "static_alarm_baseline": {
+    "rule": "TP3 < static_tp3_threshold_bar for persistence_steps consecutive 5-min bars",
+    "sensor": "TP3",
+    "operator": "<",
+    "static_tp3_threshold_bar": 8.0,
+    "train_healthy_tp3_p01_bar": 8.1867,
+    "persistence_steps": 6,
+    "persistence_minutes": 30
+  }
+}
