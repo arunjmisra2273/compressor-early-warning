@@ -1,0 +1,42 @@
+{
+  "mahalanobis": {
+    "F3_main_alert": "2020-06-05 10:20:00",
+    "F3_lead_before_start_h": -0.33,
+    "F3_lead_before_end_h": 52.17,
+    "F3_gain_vs_static_h": 33.75,
+    "F4_main_alert": "2020-07-15 13:20:00",
+    "F4_lead_before_start_h": 1.17,
+    "F4_lead_before_end_h": 5.67,
+    "F4_gain_vs_static_h": 3.84
+  },
+  "pca": {
+    "F3_main_alert": "2020-06-05 10:20:00",
+    "F3_lead_before_start_h": -0.33,
+    "F3_lead_before_end_h": 52.17,
+    "F3_gain_vs_static_h": 33.75,
+    "F4_main_alert": "2020-07-15 14:30:00",
+    "F4_lead_before_start_h": 0.0,
+    "F4_lead_before_end_h": 4.5,
+    "F4_gain_vs_static_h": 2.67
+  },
+  "mlp_ae": {
+    "F3_main_alert": "2020-06-05 10:20:00",
+    "F3_lead_before_start_h": -0.33,
+    "F3_lead_before_end_h": 52.17,
+    "F3_gain_vs_static_h": 33.75,
+    "F4_main_alert": "2020-07-15 13:10:00",
+    "F4_lead_before_start_h": 1.33,
+    "F4_lead_before_end_h": 5.83,
+    "F4_gain_vs_static_h": 4.0
+  },
+  "cnn1d_ae": {
+    "F3_main_alert": "2020-06-05 10:30:00",
+    "F3_lead_before_start_h": -0.5,
+    "F3_lead_before_end_h": 52.0,
+    "F3_gain_vs_static_h": 33.58,
+    "F4_main_alert": "2020-07-15 14:05:00",
+    "F4_lead_before_start_h": 0.42,
+    "F4_lead_before_end_h": 4.92,
+    "F4_gain_vs_static_h": 3.09
+  }
+}
